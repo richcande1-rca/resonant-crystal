@@ -26,7 +26,7 @@ small{color:var(--muted);font-size:11px}#status{color:var(--muted);font-size:12p
 <div id="toolbar"><button id="settings" class="iconbtn" aria-label="Show controls" aria-controls="panel" aria-expanded="false" title="Controls (C)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/><circle cx="8" cy="6" r="2" fill="#182131"/><circle cx="16" cy="12" r="2" fill="#182131"/><circle cx="10" cy="18" r="2" fill="#182131"/></svg></button></div>
 <div id="zoomDock" class="zoomrow" aria-label="Zoom controls"><button id="zoomOut" aria-label="Zoom out">−</button><label>Zoom <input id="zoom" type="range" min="0.65" max="4" step="0.05" value="1"><output id="zoomValue">1.00×</output></label><button id="zoomIn" aria-label="Zoom in">+</button></div>
 <div id="toast" role="status" hidden></div>
-<section id="panel" aria-label="Artwork controls" hidden><div class="heading"><div><div class="version">Geometry of Repetition · v1.4</div><h1>Resonant Crystal</h1></div><button id="dismiss" aria-label="Close controls">×</button></div><nav><button id="start">Start</button><button id="stop" disabled>Stop</button><button id="pause" disabled>Pause</button><button id="reset">Reset crystal</button><button id="full" aria-label="Enter fullscreen" title="Fullscreen">Fullscreen</button></nav><fieldset><legend>Display</legend><label>Resolution <select id="quality"><option value="auto" selected>Auto · device</option><option value="256">Low · 256</option><option value="360">Economy · 360</option><option value="540">Sharp · 540</option><option value="640">Studio · 640</option><option value="720">HD · 720</option><option value="960">Ultra · 960</option></select></label><label>Time dilation <input id="timeScale" type="range" min="0.05" max="3" step="0.05" value="1"><output id="timeValue" for="timeScale">1.00×</output></label></fieldset><fieldset><legend>Artistic controls</legend><label>Camera <select id="cameraMode"><option value="auto" selected>Autonomous</option><option value="manual">Manual · drag to rotate</option></select></label><label>Color family <select id="palette"><option value="auto" selected>Autonomous gradients</option><option value="0">Spectrum</option><option value="1">Ocean / aurora</option><option value="2">Ember / gold</option><option value="3">Amethyst / ice</option></select></label><label>Structural intensity <input id="intensity" type="range" min="0.1" max="1.5" step="0.05" value="1"><output id="intensityValue" for="intensity">1.00×</output></label><label>Mutation frequency <input id="mutationFrequency" type="range" min="0" max="3" step="0.1" value="1"><output id="mutationValue" for="mutationFrequency">1.0×</output></label></fieldset><div id="status" role="status"></div><small>Autonomous geometry, color and camera. Use the bottom slider, pinch or +/− to zoom; use the settings icon to open or close controls. C toggles controls, F toggles fullscreen. Time dilation scales all autonomous motion together. Manual camera: drag or use arrow keys to rotate; pinch still zooms. A chosen color family retains its internal color cycling. Structural intensity scales deformation, not speed. Mutation frequency controls spontaneous bursts of geometric evolution; zero disables bursts. Reset crystal generates a fresh sculpture without changing your settings or running state. Auto resolution uses a smaller pixel budget on phones.</small></section></main>
+<section id="panel" aria-label="Artwork controls" hidden><div class="heading"><div><div class="version">Geometry of Repetition · v1.5</div><h1>Resonant Crystal</h1></div><button id="dismiss" aria-label="Close controls">×</button></div><nav><button id="start">Start</button><button id="stop" disabled>Stop</button><button id="pause" disabled>Pause</button><button id="reset">Reset crystal</button><button id="full" aria-label="Enter fullscreen" title="Fullscreen">Fullscreen</button></nav><fieldset><legend>Display</legend><label>Resolution <select id="quality"><option value="auto" selected>Auto · device</option><option value="256">Low · 256</option><option value="360">Economy · 360</option><option value="540">Sharp · 540</option><option value="640">Studio · 640</option><option value="720">HD · 720</option><option value="960">Ultra · 960</option></select></label><label>Time dilation <input id="timeScale" type="range" min="0.05" max="3" step="0.05" value="1"><output id="timeValue" for="timeScale">1.00×</output></label></fieldset><fieldset><legend>Artistic controls</legend><label>Experience <select id="experience"><option value="auto" selected>Autonomous</option><option value="touch">Interactive · stasis</option></select></label><label>Camera <select id="cameraMode"><option value="auto" selected>Autonomous</option><option value="manual">Manual · drag to rotate</option></select></label><label>Color family <select id="palette"><option value="auto" selected>Autonomous gradients</option><option value="0">Spectrum</option><option value="1">Ocean / aurora</option><option value="2">Ember / gold</option><option value="3">Amethyst / ice</option></select></label><label>Structural intensity <input id="intensity" type="range" min="0.1" max="1.5" step="0.05" value="1"><output id="intensityValue" for="intensity">1.00×</output></label><label>Mutation frequency <input id="mutationFrequency" type="range" min="0" max="3" step="0.1" value="1"><output id="mutationValue" for="mutationFrequency">1.0×</output></label></fieldset><div id="status" role="status"></div><small>Interactive mode starts from stillness: tap to deform nearby regions, swipe to impart momentum, and pinch to zoom. Motion settles into a new shape. Autonomous mode is unchanged. In interactive mode, camera drag becomes sculpting; manual camera arrow keys still work. Use the bottom slider, pinch or +/− to zoom; use the settings icon to open or close controls. C toggles controls, F toggles fullscreen. Time dilation scales all autonomous motion together. Manual camera: drag or use arrow keys to rotate; pinch still zooms. A chosen color family retains its internal color cycling. Structural intensity scales deformation, not speed. Mutation frequency controls spontaneous bursts of geometric evolution; zero disables bursts. Reset crystal generates a fresh sculpture without changing your settings or running state. Auto resolution uses a smaller pixel budget on phones.</small></section></main>
 <script>
 'use strict';
 const $=id=>document.getElementById(id),canvas=$('view'),status=$('status');
@@ -155,6 +155,64 @@ function start(){if(!gl)throw Error('WebGL 2 unavailable on this device.');let p
  const between=(lo,hi)=>lo+(hi-lo)*Math.random();
  const manualCamera=()=>$('cameraMode').value==='manual';
  const intensity=()=>clamp(+$('intensity').value,.1,1.5);
+ const interactive=()=>$('experience').value==='touch';
+ // Gesture momentum is separate from autonomous evolution. No restoring force:
+ // after the impulse dissipates, the new parameter values remain in place.
+ const impulseSites=new Float64Array(8),impulseChannels=new Float64Array(6),impulseGlobal=new Float64Array(7);
+ const impulseGroups=[impulseSites,impulseChannels,impulseGlobal];
+ function clearGesture(){for(const group of impulseGroups)group.fill(0);}
+ function gestureActive(){return impulseGroups.some(group=>group.some(v=>Math.abs(v)>0));}
+ function addImpulse(group,i,value,limit){group[i]=clamp(group[i]+value,-limit,limit);}
+ function gesturePoint(x,y){
+  const rect=canvas.getBoundingClientRect(),size=Math.max(1,Math.min(rect.width,rect.height)),scale=3.65/(size*+$('zoom').value);
+  let u=(x-rect.left-rect.width/2)*scale,v=(rect.top+rect.height/2-y)*scale;
+  const radius=1.25,r=Math.hypot(u,v);
+  if(r>radius){u*=radius/r;v*=radius/r;}
+  const depth=Math.sqrt(Math.max(0,radius*radius-u*u-v*v));
+  const az=auto.az,el=auto.elevation.v,sa=Math.sin(az),ca=Math.cos(az),se=Math.sin(el),ce=Math.cos(el);
+  // Front-hemisphere approximation to the region under the pointer.
+  const p=[u*ca-v*sa*se+depth*sa*ce,v*ce+depth*se,-u*sa-v*ca*se+depth*ca*ce];
+  const w=p.map(q=>clamp(.5+.30*q,0,1));
+  const weights=Array.from({length:8},(_,i)=>((i&1)?w[0]:1-w[0])*((i&2)?w[1]:1-w[1])*((i&4)?w[2]:1-w[2]));
+  const max=Math.max(...weights);
+  return weights.map(q=>(q/max)**1.5);
+ }
+ function excite(x,y,dx=0,dy=0,tap=false){
+  if(!interactive()||mode!=='running')return;
+  const size=Math.max(1,Math.min(canvas.getBoundingClientRect().width,canvas.getBoundingClientRect().height));
+  const sx=dx/size,sy=-dy/size,d=Math.hypot(sx,sy);
+  if(!tap&&d===0)return;
+  if(!gestureActive())prev=performance.now();
+  const weights=gesturePoint(x,y),dominant=weights.indexOf(1);
+  const sign=tap?(sites[dominant].v>.45?-1:1):(Math.abs(sx)>=Math.abs(sy)?Math.sign(sx):Math.sign(sy));
+  const strength=tap?1.6:Math.min(.9,d*7);
+  for(let i=0;i<8;i++)addImpulse(impulseSites,i,sign*strength*weights[i],2.8);
+  // Directional swipes also drive broader geometry and fine generator channels.
+  if(!tap){
+   const xForce=clamp(sx*2.5,-.5,.5),yForce=clamp(sy*2.5,-.5,.5);
+   addImpulse(impulseGlobal,0,xForce,.65);addImpulse(impulseGlobal,1,yForce,.65);
+   addImpulse(impulseGlobal,3,xForce*.5,.5);addImpulse(impulseGlobal,4,yForce*.5,.5);
+   addImpulse(impulseGlobal,6,(xForce-yForce)*.65,.65);
+   addImpulse(impulseChannels,0,xForce*2,1.5);addImpulse(impulseChannels,1,yForce*2,1.5);
+   addImpulse(impulseChannels,3,xForce*2.5,1.8);addImpulse(impulseChannels,4,yForce*2.5,1.8);
+  }
+  wake();
+ }
+ function advanceGesture(dt){
+  if(dt<=0)return;
+  const drag=2.1,decay=Math.exp(-drag*dt),travel=-Math.expm1(-drag*dt)/drag;
+  const integrate=(group,items,key,lo,hi)=>{
+   for(let i=0;i<group.length;i++){
+    const velocity=group[i],next=items[i][key]+velocity*travel;
+    items[i][key]=clamp(next,lo,hi);
+    const remaining=velocity*decay;
+    group[i]=(next<lo||next>hi||Math.abs(remaining)<.002)?0:remaining;
+   }
+  };
+  integrate(impulseSites,sites,'v',-1,1);
+  integrate(impulseChannels,channels,'v',-1,1);
+  integrate(impulseGlobal,global,'x',0,1);
+ }
  const mutationFrequency=()=>clamp(+$('mutationFrequency').value,0,3);
  // A renewal clock in simulated time. Each episode accelerates independently selected
  // geometric channels, never replaces their state. A smooth envelope returns them to normal.
@@ -208,7 +266,7 @@ function start(){if(!gl)throw Error('WebGL 2 unavailable on this device.');let p
   sites=Array.from({length:8},()=>({v:rand()*.65,drive:rand(),left:6+Math.random()*20}));
   channels=Array.from({length:9},(_,i)=>({v:rand()*.45,target:rand(),left:4+Math.random()*12,tau:i<3?9+i*3:i<6?4+i:15+i}));
   global=ranges.map(([lo,hi],i)=>({x:(neutral[i]-lo)/(hi-lo),v:drive()*.65,drive:drive(),left:.9+Math.random()*3.8}));
-  clock=0;globalClock=0;colorClock=0;palettePhase=0;paletteCurrent=Math.floor(Math.random()*4);paletteNext=nextPalette(paletteCurrent);seedAuto();resetMutation();dirty=true;
+  clock=0;globalClock=0;colorClock=0;palettePhase=0;paletteCurrent=Math.floor(Math.random()*4);paletteNext=nextPalette(paletteCurrent);seedAuto();resetMutation();clearGesture();dirty=true;
  }
  function evolveGlobal(dt){
   if(dt<=0)return;
@@ -249,9 +307,12 @@ function start(){if(!gl)throw Error('WebGL 2 unavailable on this device.');let p
  function wake(){dirty=true;if(!raf)raf=requestAnimationFrame(tick);}
  function tick(now){
   raf=0;
-  if(mode==='running'&&now-last<1000/24&&!dirty){raf=requestAnimationFrame(tick);return;}
+  const active=mode==='running'&&(!interactive()||gestureActive());
+  if(active&&now-last<1000/24&&!dirty){raf=requestAnimationFrame(tick);return;}
   const dt=Math.max(0,(now-prev)/1000)*clamp(+$('timeScale').value,.05,3);prev=now;last=now;
-  if(mode==='running'){
+  if(mode==='running'&&interactive()){
+   if(active)advanceGesture(dt);
+  }else if(mode==='running'){
    evolveAuto(dt);
    advanceMutation(dt);
    const localStep=dt*auto.localRate.v,globalStep=dt*auto.globalRate.v;clock+=localStep;globalClock+=globalStep;
@@ -260,7 +321,7 @@ function start(){if(!gl)throw Error('WebGL 2 unavailable on this device.');let p
    evolveGlobal(globalStep);
    advanceColor(dt*auto.colorRate.v);
   }
-  if(mode==='running'||dirty){
+  if(active||dirty){
    const a=clamp(auto.variation.v*intensity(),0,1),vec=(i,k)=>channels.slice(i,i+3).map(c=>c.v*k),g=sites.map(s=>s.v*a);
    gl.viewport(0,0,canvas.width,canvas.height);gl.uniform2f(u.resolution,canvas.width,canvas.height);
    gl.uniform3fv(u.slow,vec(0,a));gl.uniform3fv(u.fast,vec(3,a*.8));gl.uniform3fv(u.tint,vec(6,1));
@@ -269,9 +330,9 @@ function start(){if(!gl)throw Error('WebGL 2 unavailable on this device.');let p
    const [pa,pb,pblend]=colors();gl.uniform1f(u.paletteMode,pa);gl.uniform1f(u.paletteNext,pb);gl.uniform1f(u.paletteBlend,pblend);gl.uniform4fv(u.growth0,g.slice(0,4));gl.uniform4fv(u.growth1,g.slice(4));
    const lod=renderLOD();gl.uniform1i(u.lodIterations,lod.iterations);gl.uniform1i(u.lodSteps,lod.steps);gl.uniform1f(u.lodNormal,lod.normal);
    gl.drawArrays(gl.TRIANGLES,0,3);dirty=false;
-   status.textContent=mode[0].toUpperCase()+mode.slice(1)+' · Global '+globalClock.toFixed(1)+' s · Local '+clock.toFixed(1)+' s · '+canvas.width+'×'+canvas.height+' · '+lod.name;
+   status.textContent=(mode==='running'&&interactive()?(gestureActive()?'Sculpting':'Stasis'):mode[0].toUpperCase()+mode.slice(1))+' · Global '+globalClock.toFixed(1)+' s · Local '+clock.toFixed(1)+' s · '+canvas.width+'×'+canvas.height+' · '+lod.name;
   }
-  if(mode==='running')raf=requestAnimationFrame(tick);
+  if(mode==='running'&&(!interactive()||gestureActive()))raf=requestAnimationFrame(tick);
  }
  function setMode(m){mode=m;prev=performance.now();controls();wake();}
  $('start').onclick=()=>{seed();setMode('running');};
@@ -288,6 +349,7 @@ function start(){if(!gl)throw Error('WebGL 2 unavailable on this device.');let p
  $('timeScale').oninput=()=>{$('timeValue').value=(+$('timeScale').value).toFixed(2)+'×';};
  $('intensity').oninput=()=>{$('intensityValue').value=intensity().toFixed(2)+'×';wake();};
  $('mutationFrequency').oninput=()=>{const frequency=mutationFrequency();$('mutationValue').value=frequency===0?'Off':frequency.toFixed(1)+'×';if(frequency===0)resetMutation();};
+ $('experience').onchange=()=>{clearGesture();prev=performance.now();wake();};
  $('cameraMode').onchange=wake;
  $('palette').onchange=wake;
  function rotate(dx,dy){
@@ -324,16 +386,24 @@ function start(){if(!gl)throw Error('WebGL 2 unavailable on this device.');let p
  canvas.addEventListener('pointerdown',e=>{
   if(e.button!==0||pointers.size>=2)return;
   canvas.focus({preventScroll:true});
-  pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});canvas.setPointerCapture(e.pointerId);
+  pointers.set(e.pointerId,{x:e.clientX,y:e.clientY,moved:0,pinched:false});
+  if(pointers.size===2)for(const p of pointers.values())p.pinched=true;
+  canvas.setPointerCapture(e.pointerId);
  });
  canvas.addEventListener('pointermove',e=>{
   const point=pointers.get(e.pointerId);if(!point)return;
   const before=separation(),dx=e.clientX-point.x,dy=e.clientY-point.y;
-  point.x=e.clientX;point.y=e.clientY;
+  point.x=e.clientX;point.y=e.clientY;point.moved+=Math.hypot(dx,dy);
   if(pointers.size===2){const after=separation();if(before>2&&after>2)zoom(+$('zoom').value*after/before);}
+  else if(interactive()){if(!point.pinched&&point.moved>3)excite(point.x,point.y,dx,dy);}
   else if(manualCamera())rotate(dx*.00785,dy*.00785);
  });
- for(const event of ['pointerup','pointercancel','lostpointercapture'])canvas.addEventListener(event,e=>{pointers.delete(e.pointerId);});
+ canvas.addEventListener('pointerup',e=>{
+  const point=pointers.get(e.pointerId);
+  if(point&&interactive()&&!point.pinched&&point.moved<=3)excite(point.x,point.y,0,0,true);
+  pointers.delete(e.pointerId);
+ });
+ for(const event of ['pointercancel','lostpointercapture'])canvas.addEventListener(event,e=>{pointers.delete(e.pointerId);});
  canvas.addEventListener('wheel',e=>{if(!e.ctrlKey)return;e.preventDefault();zoom(+$('zoom').value*Math.exp(-e.deltaY*.005));},{passive:false});
  canvas.addEventListener('keydown',e=>{
   const key=e.key;
