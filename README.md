@@ -10,21 +10,22 @@ Resonant Crystal emerged from an investigation into the Geometry of Repetition (
 
 ## Experience it
 
+Live: https://richcande1-rca.github.io/resonant-crystal/
+
 Open `index.html` in a WebGL 2-capable browser. The sculpture begins evolving automatically.
 
-- Tap or move the pointer to reveal the floating controls.
+- Drag to turn the crystal. When you let go, the camera resumes its own drift from where you left it.
+- Tap to perturb it; hold a moment longer for a stronger push (Space perturbs the centre). Some perturbations fade; some tip part of the crystal into a new state that stays.
+- Press ? for a short guide, H for the instrument panel: the eight growth sites, their states, and which taps flipped a site for good.
 - Pinch, use the zoom slider, or press + / − to change scale.
-- Press C to toggle controls or F for fullscreen.
-- Pause to examine the current configuration, or resume to continue its evolution.
-- Adjust resolution if your device struggles to render smoothly.
-
-The camera, geometry, local variation, evolution rates and color gradients develop autonomously. Zoom remains in the observer's hands.
+- Choose Interactive in the controls to sculpt from stillness: tap, hold, drag and swipe.
+- Press C to toggle controls or F for fullscreen. Adjust resolution if your device struggles to render smoothly.
 
 ## Technology
 
 - A single self-contained HTML file
 - WebGL 2 and GLSL
-- Ray-marched, spatially modulated cubic Julia field
+- Ray-marched, spatially modulated cubic Julia field, with orbit-trap colouring, soft shadows and a glow aura
 - Continuous stochastic geometric drift and coupled local evolution
 - Independent color transitions and autonomous camera movement
 - Responsive viewport, touch gestures and device-aware rendering resolution
@@ -32,8 +33,10 @@ The camera, geometry, local variation, evolution rates and color gradients devel
 
 ## Version
 
-**v0.8 — Autonomous**
+**v2.0 — Touch**
 
-The first public release.
+Richer rendering (orbit-trap colour, shadows, occlusion, glow, starfield), finer default detail, drag-to-turn and tap-to-perturb in autonomous mode, a first-run guide and an instrument panel. Interactive sculpting, camera, palette, speed and mutation controls from v1.9 are unchanged.
+
+Earlier: v1.9 (interactive sculpting, bottom dock, artistic controls); v0.8 — Autonomous, the first public release.
 
 Repetition of formation, rather than repetition of form.
