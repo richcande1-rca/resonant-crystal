@@ -62,7 +62,7 @@ small{color:var(--muted);font-size:11px}#status{color:var(--muted);font-size:12p
 <small>Some perturbations fade. Some leave a lasting change. The cube button shows which. For hands-on sculpting, choose Interactive in the controls.</small>
 </div></div>
 <div id="hud" hidden aria-live="off"><svg id="cube" viewBox="-60 -55 120 110" aria-hidden="true"></svg><div id="hudText"></div><small>Corners are the eight growth sites: warm and cool are their two states. A white ring marks a site a tap flipped for good.</small></div>
-<section id="panel" aria-label="Artwork controls" hidden><div class="heading"><div><div class="version">Geometry of Repetition · v2.4</div><h1>Resonant Crystal</h1></div><button id="dismiss" aria-label="Close controls">×</button></div><nav><button id="reset">Reset crystal</button><button id="full" aria-label="Enter fullscreen" title="Fullscreen">Fullscreen</button></nav><fieldset><legend>Display</legend><label>Resolution <select id="quality"><option value="auto" selected>Auto · device</option><option value="256">Low · 256</option><option value="360">Economy · 360</option><option value="540">Sharp · 540</option><option value="640">Studio · 640</option><option value="720">HD · 720</option><option value="960">Ultra · 960</option></select></label><label>Detail <select id="detail"><option value="auto" selected>Auto · adapts</option><option value="0">Light · fastest</option><option value="1">Balanced</option><option value="2">Full · sharpest shading</option></select></label></fieldset><fieldset><legend>Artistic controls</legend><label>Experience <select id="experience"><option value="auto" selected>Autonomous</option><option value="touch">Interactive · stasis</option></select></label><label>Camera <select id="cameraMode"><option value="auto" selected>Autonomous</option><option value="manual">Manual · drag to rotate</option></select></label><label>Color family <select id="palette"><option value="auto" selected>Autonomous gradients</option><option value="0">Spectrum</option><option value="1">Ocean / aurora</option><option value="2">Ember / gold</option><option value="3">Amethyst / ice</option></select></label><label>Structural intensity <input id="intensity" type="range" min="0.1" max="1.5" step="0.05" value="1"><output id="intensityValue" for="intensity">1.00×</output></label><label>Mutation frequency <input id="mutationFrequency" type="range" min="0" max="3" step="0.1" value="1"><output id="mutationValue" for="mutationFrequency">1.0×</output></label></fieldset><div id="status" role="status"></div><small>Autonomous mode: drag to turn the crystal (the camera resumes its own drift when you let go); tap to perturb it, hold longer for a stronger push, Space for the centre. ? shows help; H shows the instrument panel of the eight growth sites; M or the speaker turns the music on or off. Interactive mode starts from stillness: tap to deform nearby regions, press and hold to continuously sculpt, drag to move the disturbance, swipe to impart momentum, and pinch to zoom. Release to let the motion settle. Motion settles into a new shape. Autonomous mode is unchanged. In interactive mode, camera drag becomes sculpting; manual camera arrow keys still work. The bottom dock starts collapsed. Expand it using the arrow to access Start, Stop, Pause, Zoom and Speed. Use the zoom slider, pinch or +/− to zoom; use the settings icon to open or close controls. C toggles controls, F toggles fullscreen. Speed (time dilation) scales all autonomous motion together. Manual camera: drag or use arrow keys to rotate; pinch still zooms. A chosen color family retains its internal color cycling. Structural intensity scales deformation, not speed. Mutation frequency controls spontaneous bursts of geometric evolution; zero disables bursts. Reset crystal generates a fresh sculpture without changing your settings or running state. Auto resolution uses a smaller pixel budget on phones.</small></section></main>
+<section id="panel" aria-label="Artwork controls" hidden><div class="heading"><div><div class="version">Geometry of Repetition · v2.5</div><h1>Resonant Crystal</h1></div><button id="dismiss" aria-label="Close controls">×</button></div><nav><button id="reset">Reset crystal</button><button id="full" aria-label="Enter fullscreen" title="Fullscreen">Fullscreen</button></nav><fieldset><legend>Display</legend><label>Resolution <select id="quality"><option value="auto" selected>Auto · device</option><option value="256">Low · 256</option><option value="360">Economy · 360</option><option value="540">Sharp · 540</option><option value="640">Studio · 640</option><option value="720">HD · 720</option><option value="960">Ultra · 960</option></select></label><label>Detail <select id="detail"><option value="auto" selected>Auto · adapts</option><option value="0">Light · fastest</option><option value="1">Balanced</option><option value="2">Full · sharpest shading</option></select></label></fieldset><fieldset><legend>Artistic controls</legend><label>Experience <select id="experience"><option value="auto" selected>Autonomous</option><option value="touch">Interactive · stasis</option></select></label><label>Camera <select id="cameraMode"><option value="auto" selected>Autonomous</option><option value="manual">Manual · drag to rotate</option></select></label><label>Color family <select id="palette"><option value="auto" selected>Autonomous gradients</option><option value="0">Spectrum</option><option value="1">Ocean / aurora</option><option value="2">Ember / gold</option><option value="3">Amethyst / ice</option></select></label><label>Structural intensity <input id="intensity" type="range" min="0.1" max="1.5" step="0.05" value="1"><output id="intensityValue" for="intensity">1.00×</output></label><label>Mutation frequency <input id="mutationFrequency" type="range" min="0" max="3" step="0.1" value="1"><output id="mutationValue" for="mutationFrequency">1.0×</output></label></fieldset><div id="status" role="status"></div><small>Autonomous mode: drag to turn the crystal (the camera resumes its own drift when you let go); tap to perturb it, hold longer for a stronger push, Space for the centre. ? shows help; H shows the instrument panel of the eight growth sites; M or the speaker turns the music on or off. Interactive mode starts from stillness: tap to deform nearby regions, press and hold to continuously sculpt, drag to move the disturbance, swipe to impart momentum, and pinch to zoom. Release to let the motion settle. Motion settles into a new shape. Autonomous mode is unchanged. In interactive mode, camera drag becomes sculpting; manual camera arrow keys still work. The bottom dock starts collapsed. Expand it using the arrow to access Start, Stop, Pause, Zoom and Speed. Use the zoom slider, pinch or +/− to zoom; use the settings icon to open or close controls. C toggles controls, F toggles fullscreen. Speed (time dilation) scales all autonomous motion together. Manual camera: drag or use arrow keys to rotate; pinch still zooms. A chosen color family retains its internal color cycling. Structural intensity scales deformation, not speed. Mutation frequency controls spontaneous bursts of geometric evolution; zero disables bursts. Reset crystal generates a fresh sculpture without changing your settings or running state. Auto resolution uses a smaller pixel budget on phones.</small></section></main>
 <script>
 'use strict';
 const $=id=>document.getElementById(id),canvas=$('view'),status=$('status');
@@ -80,7 +80,8 @@ uniform float lodNormal;
 uniform float hue,zoom,paletteMode,paletteNext,paletteBlend;
 uniform vec2 angles;
 uniform vec4 growth0,growth1;
-uniform float pulse,time;uniform vec3 pulsePos;uniform int detail;uniform float dentAmp,energy;
+uniform float pulse,time;uniform vec3 pulsePos;uniform int detail;uniform float dentAmp,energy;uniform vec4 hard0,hard1;uniform vec2 shockUV;uniform float shockAge,shockAmp;uniform vec4 marks[6];uniform float markHue[6];
+float localHard(vec3 w){vec4 a=mix(hard0,hard1,w.z);return mix(mix(a.x,a.y,w.x),mix(a.z,a.w,w.x),w.y);}
 float localGrowth(vec3 w){
  vec4 a=mix(growth0,growth1,w.z);
  return mix(mix(a.x,a.y,w.x),mix(a.z,a.w,w.x),w.y);
@@ -88,7 +89,7 @@ float localGrowth(vec3 w){
 // Deliberately shallow recursive geometry. The broad sculpture is the artwork.
 // x: distance estimate; y: closest approach of the orbit to the origin; z: closest approach to the z=0 plane.
 vec3 fieldT(vec3 p){
- if(pulse>.01){vec3 dv=p-pulsePos;float d2=dot(dv,dv);p+=dv*inversesqrt(d2+1e-4)*pulse*dentAmp*exp(-d2*2.5);}
+ if(pulse>.01){vec3 dv=p-pulsePos;float d2=dot(dv,dv),d=sqrt(d2+1e-4);p+=dv/d*pulse*dentAmp*exp(-d2*2.5)*(.55+.45*cos(d*11.-(1.-pulse)*16.));}
  vec3 w=clamp(.5+.30*p,0.,1.);
  float g=localGrowth(w);
  vec3 c=globalC+.095*vec3(mix(slow.y,slow.x,w.x),mix(slow.z,slow.y,w.y),mix(slow.x,slow.z,w.z))+g*vec3(.07,-.035,.055);
@@ -130,6 +131,9 @@ vec3 aces(vec3 x){return clamp((x*(2.51*x+.03))/(x*(2.43*x+.59)+.14),0.,1.);}
 float vnoise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);float a=hash(i),b=hash(i+vec2(1,0)),c=hash(i+vec2(0,1)),d=hash(i+vec2(1,1));return mix(mix(a,b,f.x),mix(c,d,f.x),f.y);}
 float fbm(vec2 p){float v=0.,a=.5;for(int i=0;i<4;i++){if(detail==0&&i>=2)break;v+=a*vnoise(p);p=mat2(1.6,1.2,-1.2,1.6)*p;a*=.5;}return v;}
 vec3 backdrop(vec2 uv){
+ // Shockwave from the last strike: a ring that pushes the clouds and stars outward.
+ float sd=length(uv-shockUV),ring=shockAmp*exp(-pow((sd-shockAge*2.4)/.2,2.))*exp(-shockAge*1.1);
+ uv+=(uv-shockUV)/max(sd,1e-3)*ring*.14;
  float r=length(uv);
  vec2 par=angles*vec2(.9,.6);
  vec3 col=vec3(.006,.008,.018)+pal(hue+.55)*.05*exp(-r*r*.3);
@@ -142,7 +146,8 @@ vec3 backdrop(vec2 uv){
  // Soft light rays fanning out from behind the crystal.
  float ang=atan(uv.y,uv.x);
  float rays=vnoise(vec2(ang*6.,time*.15))*vnoise(vec2(ang*13.+3.,-time*.1));
- col+=pal(hue+.12)*rays*rays*.32*exp(-r*.75)*smoothstep(.25,1.1,r);
+ col+=pal(hue+.12)*rays*rays*.32*(1.+2.5*pulse+energy)*exp(-r*.75)*smoothstep(.25,1.1,r);
+ col+=pal(hue+.3)*ring*.4;
  // Three parallax star layers that twinkle; a few take the palette's colour.
  for(int L=0;L<3;L++){
   if(detail==0&&L==2)break;
@@ -201,6 +206,8 @@ void main(){
    lit+=pal(q+.25)*fres*.42*ao;
    lit+=vec3(1.,.96,.9)*spec*.9;
    lit+=base*vein*.18;
+   float hd=localHard(w);lit+=vec3(.75,.85,1.)*hd*(.05+.16*fres)*ao;
+   for(int i=0;i<6;i++){float m=marks[i].w;if(m<.01)continue;lit+=pal(hue+markHue[i])*m*exp(-length(p-marks[i].xyz)*3.6)*.3*ao;}
    float near=exp(-length(p-pulsePos)*1.6);lit+=pal(q+.5)*pulse*near*1.5;
    float edge=clamp(length(fwidth(n))*1.6,0.,1.)*smoothstep(380.,900.,min(resolution.x,resolution.y));lit*=1.-.45*edge;
    col=lit+glowCol*glow*.25;
@@ -215,7 +222,7 @@ void main(){
 }`;
 function shader(type,source){let s=gl.createShader(type);gl.shaderSource(s,source);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(s));return s;}
 function start(){if(!gl)throw Error('WebGL 2 unavailable on this device.');let p=gl.createProgram();gl.attachShader(p,shader(gl.VERTEX_SHADER,vs));gl.attachShader(p,shader(gl.FRAGMENT_SHADER,fs));gl.linkProgram(p);if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(p));gl.useProgram(p);gl.bindVertexArray(gl.createVertexArray());
- const u=Object.fromEntries(['resolution','slow','fast','tint','hue','zoom','angles','paletteMode','paletteNext','paletteBlend','growth0','growth1','globalC','globalWarp','globalTwist','lodIterations','lodSteps','lodNormal','pulse','pulsePos','time','detail','dentAmp','energy'].map(k=>[k,gl.getUniformLocation(p,k)]));
+ const u=Object.fromEntries(['resolution','slow','fast','tint','hue','zoom','angles','paletteMode','paletteNext','paletteBlend','growth0','growth1','globalC','globalWarp','globalTwist','lodIterations','lodSteps','lodNormal','pulse','pulsePos','time','detail','dentAmp','energy','hard0','hard1','shockUV','shockAge','shockAmp','marks','markHue'].map(k=>[k,gl.getUniformLocation(p,k)]));
  // Local growth sites exchange influence with adjacent sites on a cube.
  const rand=()=>Math.random()*2-1,clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
  let sites,channels,global,clock=0,globalClock=0,colorClock=0,palettePhase=0,mode='stopped',prev=performance.now(),last=0,dirty=true,raf=0,auto;
@@ -280,15 +287,53 @@ function start(){if(!gl)throw Error('WebGL 2 unavailable on this device.');let p
  // Energy builds with each touch and drains slowly (about 25 s time constant). It scales the
  // strike, the evolution rate, mutation bursts, glow and music; when high, the crystal strikes itself.
  let energy=0,selfStrikeAt=0;
- function strike(weights,x,y,big){
-  energy=Math.min(1,energy+(big?.14:.07)*(1-.35*energy));
+ // Interplay state. Hardness: spots touched often stiffen and shimmer, and resist. Shock: the
+ // background ring. Marks: each touch leaves a glow tinted by the note it played. Rhythm: a
+ // steady beat of taps makes the crystal keep pulsing on that beat.
+ const hard=new Float32Array(8),shock={uv:[0,0],age:9,amp:0},markBuf=new Float32Array(24),markHueBuf=new Float32Array(6);
+ let markNext=0;const tapTimes=[];const beat={period:0,next:0,until:0,w:null,x:0,y:0};
+ function screenUV(x,y){const b=canvas.getBoundingClientRect(),k=3.65/(Math.min(b.width,b.height)*+$('zoom').value);return [(x-b.left-b.width/2)*k,(b.top+b.height/2-y)*k];}
+ function hardAt(weights){let a=0,t=0;for(let i=0;i<8;i++){a+=hard[i]*weights[i];t+=weights[i];}return t?a/t:0;}
+ function strike(weights,x,y,big,opt={}){
+  const gain=opt.gain??1,charge=opt.charge??true,src=opt.src||'user';
+  if(charge)energy=Math.min(1,energy+(big?.14:.07)*(1-.35*energy));
+  const hd=hardAt(weights);
+  shock.uv=screenUV(x,y);shock.age=0;shock.amp=Math.min(1.4,gain*(big?1.3:1)*(.7+.5*energy));
+  if(src==='user'){
+   for(let i=0;i<8;i++)hard[i]=Math.min(1,hard[i]+.12*weights[i]);
+   const now=performance.now();tapTimes.push(now);if(tapTimes.length>5)tapTimes.shift();detectBeat(now,weights,x,y);
+   addMark(weights);
+   if(Math.random()<.2+.6*energy){const b=canvas.getBoundingClientRect(),ex=2*(b.left+b.width/2)-x,ey=2*(b.top+b.height/2)-y;
+    setTimeout(()=>{if(mode!=='running')return;const w=gesturePoint(ex,ey);pulse=Math.max(pulse,.55);pulsePos=w.p;strike(w,ex,ey,false,{gain:.55,charge:false,src:'echo'});music.answer(w);},650+Math.random()*300);}
+  }
   const rect=canvas.getBoundingClientRect(),ux=clamp((x-rect.left-rect.width/2)/(rect.width/2),-1,1),uy=clamp((rect.top+rect.height/2-y)/(rect.height/2),-1,1);
-  const k=(big?1.7:1)*(1+1.2*energy),jit=()=>(Math.random()*2-1);
+  const k=(big?1.7:1)*(1+1.2*energy)*gain*(1-.5*hd),jit=()=>(Math.random()*2-1);
   const sg=()=>Math.random()<.5?-1:1,push=[ux*.9+sg()*.35,uy*.9+sg()*.35,sg()*(.4+Math.random()*.3),sg()*.45,sg()*.45,sg()*.45,(ux-uy)*.7+sg()*.35];
   for(let i=0;i<7;i++){const v=push[i]*k*.55;kickV[i]=clamp(kickV[i]+(global[i].x+v*.9>1||global[i].x+v*.9<0?-v:v),-1.4,1.4);}
-  dentAmp=big?.5:.36;
+  dentAmp=(big?.5:.36)*(1-.6*hd);
   if(!gestureActive())prev=performance.now();wake();
  }
+ function addMark(weights){const y=clamp((weights.p[1]+1.6)/3.2,0,1),j=markNext++%6;
+  markBuf.set([weights.p[0],weights.p[1],weights.p[2],1],j*4);markHueBuf[j]=.15+.7*y;}
+ function detectBeat(now,weights,x,y){
+  if(tapTimes.length<4)return;const iv=[];for(let i=1;i<tapTimes.length;i++)iv.push(tapTimes[i]-tapTimes[i-1]);
+  const last=iv.slice(-3),m=last.reduce((a,b)=>a+b,0)/3;
+  if(m<240||m>1500||last.some(v=>Math.abs(v-m)>m*.22))return;
+  beat.period=m;beat.next=now+m;beat.until=now+m*7;beat.w=weights;beat.x=x;beat.y=y;
+ }
+ function advanceInterplay(dt,now){
+  shock.age+=dt;shock.amp*=Math.exp(-dt/1.6);
+  const hk=Math.exp(-dt/60),mk=Math.exp(-dt/20);
+  for(let i=0;i<8;i++)hard[i]*=hk;
+  for(let j=0;j<6;j++)markBuf[j*4+3]*=mk;
+  if(beat.period&&now>=beat.next){
+   if(now>beat.until){beat.period=0;}
+   else{beat.next+=beat.period;pulse=Math.max(pulse,.45);pulsePos=beat.w.p;strike(beat.w,beat.x,beat.y,false,{gain:.3,charge:false,src:'beat'});music.beat();}
+  }
+ }
+ function onMusicChord(){if(mode!=='running')return;const b=canvas.getBoundingClientRect(),x=b.left+b.width*(.35+.3*Math.random()),y=b.top+b.height*(.35+.3*Math.random());
+  strike(gesturePoint(x,y),x,y,false,{gain:.32,charge:false,src:'music'});colorClock=(colorClock+.035)%1;}
+ function onMusicBell(){if(mode!=='running')return;const a=Math.random()*6.283,e=Math.random()*1.4-.7,rr=1.05;pulse=Math.max(pulse,.3);pulsePos=[rr*Math.cos(e)*Math.cos(a),rr*Math.sin(e),rr*Math.cos(e)*Math.sin(a)];wake();}
  function advanceKick(dt){
   if(!kickActive())return;
   const decay=Math.exp(-dt/.55);
@@ -296,7 +341,7 @@ function start(){if(!gl)throw Error('WebGL 2 unavailable on this device.');let p
    if(x<0||x>1){x=clamp(x,0,1);kickV[i]=0;}else kickV[i]*=decay;
    c.x=x;if(Math.abs(kickV[i])<.002)kickV[i]=0;}
  }
- function interactiveActive(){return gestureActive()||!!heldPointer()||kickActive();}
+ function interactiveActive(){return gestureActive()||!!heldPointer()||kickActive()||shock.amp>.02||!!beat.period;}
  function cancelHolds(){for(const point of pointers.values())point.holdEligible=false;}
  function advanceHeldGesture(dt,now,previous){
   const point=heldPointer();
@@ -473,11 +518,11 @@ function start(){if(!gl)throw Error('WebGL 2 unavailable on this device.');let p
   const active=mode==='running'&&(!interactive()||interactiveActive());
   if(active&&now-last<1000/24&&!dirty){raf=requestAnimationFrame(tick);return;}
   const previous=prev,realDt=Math.max(0,(now-prev)/1000),dt=realDt*clamp(+$('timeScale').value,.05,3);prev=now;last=now;
-  if(mode==='running'){advanceKick(realDt);
+  if(mode==='running'){advanceKick(realDt);advanceInterplay(Math.min(realDt,.25),now);
    if(energy>0){energy*=Math.exp(-realDt/25);if(energy<.002)energy=0;dirty=true;}
    if(energy>.55&&now>selfStrikeAt){selfStrikeAt=now+(2600+Math.random()*3000)/(energy*1.6);
     if(Math.random()<(energy-.45)*1.4){const b=canvas.getBoundingClientRect(),x=b.left+b.width*(.3+.4*Math.random()),y=b.top+b.height*(.3+.4*Math.random());
-     const w=gesturePoint(x,y);pulse=Math.min(1,pulse+.5);pulsePos=w.p;const e=energy;strike(w,x,y,false);energy=e;music.tap(w,false);}}
+     const w=gesturePoint(x,y);pulse=Math.min(1,pulse+.5);pulsePos=w.p;strike(w,x,y,false,{charge:false,src:'self'});music.tap(w,false);}}
   }
   if(mode==='running'){bgTime+=Math.min(realDt,.25)*clamp(+$('timeScale').value,.05,3);dirty=true;}
   if(pulse>0){pulse*=Math.exp(-realDt/1.4);if(pulse<.004)pulse=0;dirty=true;}
@@ -499,7 +544,7 @@ function start(){if(!gl)throw Error('WebGL 2 unavailable on this device.');let p
    const pose=globalPose();gl.uniform3fv(u.globalC,pose.slice(0,3));gl.uniform3fv(u.globalWarp,pose.slice(3,6));gl.uniform1f(u.globalTwist,pose[6]);
    gl.uniform1f(u.hue,colorClock);gl.uniform1f(u.zoom,+$('zoom').value);gl.uniform2f(u.angles,auto.az,auto.elevation.v);
    const [pa,pb,pblend]=colors();gl.uniform1f(u.paletteMode,pa);gl.uniform1f(u.paletteNext,pb);gl.uniform1f(u.paletteBlend,pblend);gl.uniform4fv(u.growth0,g.slice(0,4));gl.uniform4fv(u.growth1,g.slice(4));
-   const lod=renderLOD();gl.uniform1f(u.pulse,pulse);gl.uniform1i(u.detail,detailLevel());gl.uniform1f(u.dentAmp,dentAmp*(1+.5*energy));gl.uniform1f(u.energy,energy);gl.uniform1f(u.time,bgTime);gl.uniform3fv(u.pulsePos,pulsePos);gl.uniform1i(u.lodIterations,lod.iterations);gl.uniform1i(u.lodSteps,lod.steps);gl.uniform1f(u.lodNormal,lod.normal);
+   const lod=renderLOD();gl.uniform1f(u.pulse,pulse);gl.uniform1i(u.detail,detailLevel());gl.uniform1f(u.dentAmp,dentAmp*(1+.5*energy));gl.uniform1f(u.energy,energy);gl.uniform4fv(u.hard0,hard.slice(0,4));gl.uniform4fv(u.hard1,hard.slice(4));gl.uniform2fv(u.shockUV,shock.uv);gl.uniform1f(u.shockAge,shock.age);gl.uniform1f(u.shockAmp,shock.amp);gl.uniform4fv(u.marks,markBuf);gl.uniform1fv(u.markHue,markHueBuf);gl.uniform1f(u.time,bgTime);gl.uniform3fv(u.pulsePos,pulsePos);gl.uniform1i(u.lodIterations,lod.iterations);gl.uniform1i(u.lodSteps,lod.steps);gl.uniform1f(u.lodNormal,lod.normal);
    gl.drawArrays(gl.TRIANGLES,0,3);dirty=false;
    if(active)adapt(now);else lastDraw=0;
    status.textContent=(mode==='running'&&interactive()?((gestureActive()||heldPointer()?.held)?'Sculpting':'Stasis'):mode[0].toUpperCase()+mode.slice(1))+' · Global '+globalClock.toFixed(1)+' s · Local '+clock.toFixed(1)+' s · '+canvas.width+'×'+canvas.height+' · '+lod.name;
@@ -534,7 +579,7 @@ function start(){if(!gl)throw Error('WebGL 2 unavailable on this device.');let p
  function perturb(x,y,strength=1){
   if(mode!=='running'||interactive())return;
   const weights=gesturePoint(x,y);recordKick(weights,strength>1);
-  sites.forEach((s,i)=>{s.v=clamp(s.v-Math.sign(s.v||1)*1.1*strength*weights[i],-1,1);});
+  sites.forEach((s,i)=>{s.v=clamp(s.v-Math.sign(s.v||1)*1.1*strength*weights[i]*(1-.7*hard[i]),-1,1);});
   for(let i=3;i<6;i++)channels[i].v=clamp(channels[i].v+rand()*.9*strength,-1,1);
   pulse=Math.min(1,pulse+.85*strength);pulsePos=weights.p;strike(weights,x,y,strength>1);wake();
  }
@@ -676,7 +721,7 @@ function start(){if(!gl)throw Error('WebGL 2 unavailable on this device.');let p
    h+=`<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${r.toFixed(1)}" fill="${col}" opacity="${(.35+.65*a).toFixed(2)}"/>`;}
   cube.innerHTML=h;
   const pending=meta.some(m=>m.kickT>0);
-  hudText.textContent=`Taps ${perturbations} · Sites flipped ${flips} · Energy ${Math.round(energy*100)}%${pending?' · settling…':''}`;
+  hudText.textContent=`Taps ${perturbations} · Sites flipped ${flips} · Energy ${Math.round(energy*100)}%${beat.period?' · In rhythm':''}${pending?' · settling…':''}`;
  }
  setInterval(()=>drawHud(performance.now()),110);
  // ---------- Walk-up coaching: big, friendly, one step at a time ----------
@@ -734,12 +779,14 @@ function start(){if(!gl)throw Error('WebGL 2 unavailable on this device.');let p
   function fade(){if(!ctx)return;const t=ctx.currentTime;master.gain.cancelScheduledValues(t);master.gain.setTargetAtTime(enabled?.55:0,t,enabled?.8:.15);}
   function start(){if(!enabled)return;try{if(!ctx&&!build())return;if(ctx.state!=='running')ctx.resume().catch(()=>{});fade();}catch(e){}}
   function tick(){if(!ctx||!enabled||ctx.state!=='running')return;const now=ctx.currentTime,speed=clamp(+$('timeScale').value,.05,3);
-   if(now>chordAt){chordIx=(chordIx+1+(Math.random()<.3?1:0))%chords.length;setChord(false);chordAt=now+9/Math.max(.3,speed);}
+   if(now>chordAt){chordIx=(chordIx+1+(Math.random()<.3?1:0))%chords.length;setChord(false);onMusicChord();chordAt=now+9/Math.max(.3,speed);}
    filt.frequency.setTargetAtTime(600+2200*pulse+900*mutationPulse+1600*energy,now,.3);
-   if(mode==='running'&&now>sparkAt){const r=root();bell(r+24+scale[Math.floor(Math.random()*(8+Math.round(3*energy)))],.05+.05*mutationPulse+.05*energy,3.5);sparkAt=now+(2.5+Math.random()*5)/Math.max(.3,speed)/(1+2*mutationPulse+3*energy);}}
+   if(mode==='running'&&now>sparkAt){const r=root();bell(r+24+scale[Math.floor(Math.random()*(8+Math.round(3*energy)))],.05+.05*mutationPulse+.05*energy,3.5);onMusicBell();sparkAt=now+(2.5+Math.random()*5)/Math.max(.3,speed)/(1+2*mutationPulse+3*energy);}}
   setInterval(tick,200);
   return {start,enabled:()=>enabled,
    toggle(){enabled=!enabled;try{localStorage.setItem('gor-rc-music',enabled?'on':'off')}catch(e){};if(enabled)start();else fade();return enabled;},
+   answer(w){if(!ctx)return;const r=root(),y=clamp((w.p[1]+1.6)/3.2,0,1);bell(r+24+scale[Math.floor(y*(scale.length-1))],.1,2.6);},
+   beat(){if(!ctx)return;bell(root(),.16,1.6);},
    tap(weights,big){start();if(!ctx)return;const r=root(),y=weights&&weights.p?clamp((weights.p[1]+1.6)/3.2,0,1):.5,k=Math.floor(y*(scale.length-1));
     bell(r+12+scale[k],big?.28:.2,big?4:2.8);if(big){bell(r+12+scale[Math.min(scale.length-1,k+2)],.14,4,.12);swell(r-12,.22);}},
    flip(){if(!ctx)return;const r=root();bell(r+31,.09,4.5);bell(r+36,.06,4.5,.18);}};

@@ -21,6 +21,7 @@ Open `index.html` in a WebGL 2-capable browser. The sculpture begins evolving au
 - Choose Interactive in the controls to sculpt from stillness: tap, hold, drag and swipe.
 - Music starts with your first touch: an ambient pad, with bells that answer each tap. The speaker button or M turns it off.
 - Each touch adds energy; keep touching and more happens. The instrument panel shows the level.
+- Tap a steady beat and the crystal falls into rhythm with you. Sometimes it answers your touch from the other side.
 - First-time visitors get quiet step-by-step prompts, once per visit.
 - Press C to toggle controls or F for fullscreen. Adjust resolution if your device struggles to render smoothly.
 
@@ -38,6 +39,10 @@ Open `index.html` in a WebGL 2-capable browser. The sculpture begins evolving au
 - No external libraries, assets, servers or API keys required
 
 ## Version
+
+**v2.5 — Interplay**
+
+The crystal answers back: it echoes strikes from the opposite side, locks onto a steady tapping rhythm and keeps pulsing on the beat, and stiffens where it is touched often. Strikes send shockwaves through the nebula and stars and flare the light rays. The music drives the form: chord changes refold it, bells ripple the surface, and each tap leaves a glow tinted by its note.
 
 **v2.4 — Energy**
 
