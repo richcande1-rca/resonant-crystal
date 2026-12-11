@@ -62,7 +62,7 @@ small{color:var(--muted);font-size:11px}#status{color:var(--muted);font-size:12p
 <small>Some perturbations fade. Some leave a lasting change. The cube button shows which. For hands-on sculpting, choose Interactive in the controls.</small>
 </div></div>
 <div id="hud" hidden aria-live="off"><svg id="cube" viewBox="-60 -55 120 110" aria-hidden="true"></svg><div id="hudText"></div><small>Corners are the eight growth sites: warm and cool are their two states. A white ring marks a site a tap flipped for good.</small></div>
-<section id="panel" aria-label="Artwork controls" hidden><div class="heading"><div><div class="version">Geometry of Repetition · v2.7</div><h1>Resonant Crystal</h1></div><button id="dismiss" aria-label="Close controls">×</button></div><nav><button id="reset">Reset crystal</button><button id="full" aria-label="Enter fullscreen" title="Fullscreen">Fullscreen</button></nav><fieldset><legend>Display</legend><label>Resolution <select id="quality"><option value="auto" selected>Auto · device</option><option value="256">Low · 256</option><option value="360">Economy · 360</option><option value="540">Sharp · 540</option><option value="640">Studio · 640</option><option value="720">HD · 720</option><option value="960">Ultra · 960</option></select></label><label>Detail <select id="detail"><option value="auto" selected>Auto · adapts</option><option value="0">Light · fastest</option><option value="1">Balanced</option><option value="2">Full · sharpest shading</option></select></label></fieldset><fieldset><legend>Artistic controls</legend><label>Experience <select id="experience"><option value="auto" selected>Autonomous</option><option value="touch">Interactive · stasis</option></select></label><label>Camera <select id="cameraMode"><option value="auto" selected>Autonomous</option><option value="manual">Manual · drag to rotate</option></select></label><label>View <select id="viewMode"><option value="orbit" selected>Orbit · magnify</option><option value="fly">Fly-through · travel inside</option></select></label><label>Color family <select id="palette"><option value="auto" selected>Autonomous gradients</option><option value="0">Spectrum</option><option value="1">Ocean / aurora</option><option value="2">Ember / gold</option><option value="3">Amethyst / ice</option></select></label><label>Structural intensity <input id="intensity" type="range" min="0.1" max="1.5" step="0.05" value="1"><output id="intensityValue" for="intensity">1.00×</output></label><label>Mutation frequency <input id="mutationFrequency" type="range" min="0" max="3" step="0.1" value="1"><output id="mutationValue" for="mutationFrequency">1.0×</output></label></fieldset><div id="status" role="status"></div><small>Click or tap for a quick perturbation. Drag across the crystal for about two seconds to reshape it substantially; release to let the motion settle. Sculpting works in both Autonomous and Interactive modes when Camera is Autonomous. In Interactive mode, evolution settles after release; in Autonomous mode, it continues. Space perturbs the centre. ? shows help; H shows the instrument panel of the eight growth sites; M or the speaker turns the music on or off. The bottom dock starts collapsed. Expand it using the arrow to access Start, Stop, Pause, Zoom and Speed. Use the zoom slider, pinch or +/− to zoom (up to 16×). Select Fly-through under View to move the camera into the crystal with the same controls; zoom back out to return. Orbit remains the default. In Fly-through, sculpting is aimed approximately ahead of the camera; use the settings icon to open or close controls. C toggles controls, F toggles fullscreen. Speed (time dilation) scales all autonomous motion together. Manual camera: drag or use arrow keys to rotate; pinch still zooms. A chosen color family retains its internal color cycling. Structural intensity scales deformation, not speed. Mutation frequency controls spontaneous bursts of geometric evolution; zero disables bursts. Reset crystal generates a fresh sculpture without changing your settings or running state. Auto resolution uses a smaller pixel budget on phones.</small></section></main>
+<section id="panel" aria-label="Artwork controls" hidden><div class="heading"><div><div class="version">Geometry of Repetition · v2.8</div><h1>Resonant Crystal</h1></div><button id="dismiss" aria-label="Close controls">×</button></div><nav><button id="reset">Reset crystal</button><button id="full" aria-label="Enter fullscreen" title="Fullscreen">Fullscreen</button></nav><fieldset><legend>Display</legend><label>Resolution <select id="quality"><option value="auto" selected>Auto · device</option><option value="256">Low · 256</option><option value="360">Economy · 360</option><option value="540">Sharp · 540</option><option value="640">Studio · 640</option><option value="720">HD · 720</option><option value="960">Ultra · 960</option></select></label><label>Detail <select id="detail"><option value="auto" selected>Auto · adapts</option><option value="0">Light · fastest</option><option value="1">Balanced</option><option value="2">Full · sharpest shading</option></select></label></fieldset><fieldset><legend>Artistic controls</legend><label>Experience <select id="experience"><option value="auto" selected>Autonomous</option><option value="touch">Interactive · stasis</option></select></label><label>Camera <select id="cameraMode"><option value="auto" selected>Autonomous</option><option value="manual">Manual · drag to rotate</option></select></label><label>View <select id="viewMode"><option value="orbit" selected>Orbit · magnify</option><option value="fly">Fly-through · travel inside</option></select></label><label>Color family <select id="palette"><option value="auto" selected>Autonomous gradients</option><option value="0">Spectrum</option><option value="1">Ocean / aurora</option><option value="2">Ember / gold</option><option value="3">Amethyst / ice</option></select></label><label>Structural intensity <input id="intensity" type="range" min="0.1" max="1.5" step="0.05" value="1"><output id="intensityValue" for="intensity">1.00×</output></label><label>Mutation frequency <input id="mutationFrequency" type="range" min="0" max="3" step="0.1" value="1"><output id="mutationValue" for="mutationFrequency">1.0×</output></label></fieldset><div id="status" role="status"></div><small>Click or tap for a quick perturbation. Drag across the crystal for about two seconds to reshape it substantially; release to let the motion settle. Sculpting works in both Autonomous and Interactive modes when Camera is Autonomous. In Interactive mode, evolution settles after release; in Autonomous mode, it continues with smooth, irregular three-axis tumbling. The view stays still while sculpting and gradually resumes afterwards. Space perturbs the centre. ? shows help; H shows the instrument panel of the eight growth sites; M or the speaker turns the music on or off. The bottom dock starts collapsed. Expand it using the arrow to access Start, Stop, Pause, Zoom and Speed. Use the zoom slider, pinch or +/− to zoom (up to 16×). Select Fly-through under View to move the camera into the crystal with the same controls; zoom back out to return. Orbit remains the default. In Fly-through, sculpting is aimed approximately ahead of the camera; use the settings icon to open or close controls. C toggles controls, F toggles fullscreen. Speed (time dilation) scales all autonomous motion together. Manual camera: drag or use arrow keys to rotate; pinch still zooms. A chosen color family retains its internal color cycling. Structural intensity scales deformation, not speed. Mutation frequency controls spontaneous bursts of geometric evolution; zero disables bursts. Reset crystal generates a fresh sculpture without changing your settings or running state. Auto resolution uses a smaller pixel budget on phones.</small></section></main>
 <script>
 'use strict';
 const $=id=>document.getElementById(id),canvas=$('view'),status=$('status');
@@ -80,7 +80,7 @@ uniform float lodNormal;
 uniform float hue,zoom,paletteMode,paletteNext,paletteBlend;
  uniform int flyThrough;
  uniform float cameraDistance;
-uniform vec2 angles;
+uniform mat3 cameraBasis;
 uniform vec4 growth0,growth1;
 uniform float pulse,time;uniform vec3 pulsePos;uniform int detail;uniform float dentAmp,energy;uniform vec4 hard0,hard1;uniform vec2 shockUV;uniform float shockAge,shockAmp;uniform vec4 marks[6];uniform float markHue[6];
 float localHard(vec3 w){vec4 a=mix(hard0,hard1,w.z);return mix(mix(a.x,a.y,w.x),mix(a.z,a.w,w.x),w.y);}
@@ -137,7 +137,7 @@ vec3 backdrop(vec2 uv){
  float sd=length(uv-shockUV),ring=shockAmp*exp(-pow((sd-shockAge*2.4)/.2,2.))*exp(-shockAge*1.1);
  uv+=(uv-shockUV)/max(sd,1e-3)*ring*.14;
  float r=length(uv);
- vec2 par=angles*vec2(.9,.6);
+ vec2 par=cameraBasis[2].xy*vec2(1.8,1.2)+cameraBasis[0].xy*.25;
  vec3 col=vec3(.006,.008,.018)+pal(hue+.55)*.05*exp(-r*r*.3);
  // Nebula: two drifting cloud layers in the current palette, with darker dust lanes.
  vec2 np=uv*.55+par*.35+vec2(time*.012,time*.007);
@@ -166,8 +166,7 @@ void main(){
  bool fly=flyThrough==1;
  float viewScale=fly?1.:zoom;
  vec2 uv=(gl_FragCoord.xy-resolution*.5)*3.65/(min(resolution.x,resolution.y)*viewScale);
- vec3 axis=vec3(sin(angles.x)*cos(angles.y),sin(angles.y),cos(angles.x)*cos(angles.y));
- vec3 forward=-axis,rt=normalize(cross(forward,vec3(0,1,0))),up=cross(rt,forward);
+ vec3 rt=cameraBasis[0],up=cameraBasis[1],axis=cameraBasis[2],forward=-axis;
  vec3 offset=rt*uv.x+up*uv.y;
  vec3 o=fly?axis*cameraDistance:axis*6.5+offset;
  vec3 rd=fly?normalize(forward+offset/6.5):forward;
@@ -243,7 +242,7 @@ void main(){
 }`;
 function shader(type,source){let s=gl.createShader(type);gl.shaderSource(s,source);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(s));return s;}
 function start(){if(!gl)throw Error('WebGL 2 unavailable on this device.');let p=gl.createProgram();gl.attachShader(p,shader(gl.VERTEX_SHADER,vs));gl.attachShader(p,shader(gl.FRAGMENT_SHADER,fs));gl.linkProgram(p);if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(p));gl.useProgram(p);gl.bindVertexArray(gl.createVertexArray());
- const u=Object.fromEntries(['resolution','slow','fast','tint','hue','zoom','flyThrough','cameraDistance','angles','paletteMode','paletteNext','paletteBlend','growth0','growth1','globalC','globalWarp','globalTwist','lodIterations','lodSteps','lodNormal','pulse','pulsePos','time','detail','dentAmp','energy','hard0','hard1','shockUV','shockAge','shockAmp','marks','markHue'].map(k=>[k,gl.getUniformLocation(p,k)]));
+ const u=Object.fromEntries(['resolution','slow','fast','tint','hue','zoom','flyThrough','cameraDistance','cameraBasis','paletteMode','paletteNext','paletteBlend','growth0','growth1','globalC','globalWarp','globalTwist','lodIterations','lodSteps','lodNormal','pulse','pulsePos','time','detail','dentAmp','energy','hard0','hard1','shockUV','shockAge','shockAmp','marks','markHue'].map(k=>[k,gl.getUniformLocation(p,k)]));
  // Local growth sites exchange influence with adjacent sites on a cube.
  const rand=()=>Math.random()*2-1,clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
  let sites,channels,global,clock=0,globalClock=0,colorClock=0,palettePhase=0,mode='stopped',prev=performance.now(),last=0,dirty=true,raf=0,auto;
@@ -391,9 +390,8 @@ function start(){if(!gl)throw Error('WebGL 2 unavailable on this device.');let p
    const radius=1.25,r=Math.hypot(u,v);
    if(r>radius){u*=radius/r;v*=radius/r;}
    const depth=fly?target:Math.sqrt(Math.max(0,radius*radius-u*u-v*v));
-  const az=auto.az,el=auto.elevation.v,sa=Math.sin(az),ca=Math.cos(az),se=Math.sin(el),ce=Math.cos(el);
-  // Front-hemisphere approximation to the region under the pointer.
-  const p=[u*ca-v*sa*se+depth*sa*ce,v*ce+depth*se,-u*sa-v*ca*se+depth*ca*ce];
+  // The same orientation as the shader, including roll, maps the gesture to the crystal.
+  const m=orientationBasis(auto.q),p=[0,1,2].map(i=>u*m[i]+v*m[i+3]+depth*m[i+6]);
   const w=p.map(q=>clamp(.5+.30*q,0,1));
   const weights=Array.from({length:8},(_,i)=>((i&1)?w[0]:1-w[0])*((i&2)?w[1]:1-w[1])*((i&4)?w[2]:1-w[2]));
   const max=Math.max(...weights),out=weights.map(q=>(q/max)**1.5);
@@ -468,21 +466,52 @@ function start(){if(!gl)throw Error('WebGL 2 unavailable on this device.');let p
    }
   }
  }
+ // Unit quaternion (x,y,z,w) and column-major camera-to-world basis.
+ // Integrate local angular velocities without Euler pole clamps or gimbal lock.
+ function qMultiply(a,b){
+  const [x,y,z,w]=a,[X,Y,Z,W]=b;
+  return [w*X+x*W+y*Z-z*Y,w*Y-x*Z+y*W+z*X,w*Z+x*Y-y*X+z*W,w*W-x*X-y*Y-z*Z];
+ }
+ function qNormalize(q){const n=Math.hypot(...q)||1;return q.map(v=>v/n);}
+ function qDelta(x,y,z){
+  const a=Math.hypot(x,y,z);if(a<1e-10)return [0,0,0,1];
+  const k=Math.sin(a*.5)/a;return [x*k,y*k,z*k,Math.cos(a*.5)];
+ }
+ function orientationBasis(q){
+  const [x,y,z,w]=q;
+  return [1-2*(y*y+z*z),2*(x*y+w*z),2*(x*z-w*y),
+          2*(x*y-w*z),1-2*(x*x+z*z),2*(y*z+w*x),
+          2*(x*z+w*y),2*(y*z-w*x),1-2*(x*x+y*y)];
+ }
  function seedAuto(){
   const channel=(v,lo,hi,tau)=>({v,lo,hi,tau,target:between(lo,hi),left:between(5,15)});
-  auto={az:35*Math.PI/180,azSpeed:channel(between(-.09,.09),-.16,.16,3),
-   elevation:channel(20*Math.PI/180,-1.20,1.20,7),
+  const spin=[.19,.21,.17].map(limit=>({v:between(-limit*.55,limit*.55),target:between(-limit,limit),limit,tau:between(2.5,4.5),left:between(3,11)}));
+  auto={q:qNormalize(qMultiply(qDelta(0,35*Math.PI/180,0),qDelta(-20*Math.PI/180,0,0))),
+   spin,spinGain:1,
    globalRate:channel(1,.35,1.8,6),localRate:channel(.8,.25,1.45,7),
    variation:channel(.65,.35,.88,8),colorRate:channel(.35,.16,.65,8)};
  }
+ function evolveTumble(dt){
+  if(manualCamera()||dragging){auto.spinGain=0;return;}
+  if(dt<=0)return;
+  // Bound camera catch-up after a slow frame; independent target clocks avoid a common cycle.
+  const n=Math.max(1,Math.ceil(Math.min(dt,.5)/.04)),h=Math.min(dt,.5)/n;
+  for(let j=0;j<n;j++){
+   auto.spinGain+=(1-auto.spinGain)*(-Math.expm1(-h/.8));
+   const w=auto.spin.map(s=>{
+    s.left-=h;if(s.left<=0){s.target=between(-s.limit,s.limit);s.left=between(4,16);}
+    s.v+=(s.target-s.v)*(-Math.expm1(-h/s.tau));return s.v*auto.spinGain*h;
+   });
+   auto.q=qNormalize(qMultiply(auto.q,qDelta(...w)));
+  }
+ }
  function evolveAuto(dt){
-  for(const k of ['azSpeed','elevation','globalRate','localRate','variation','colorRate']){
-   if((manualCamera()||dragging)&&(k==='azSpeed'||k==='elevation'))continue;
+  for(const k of ['globalRate','localRate','variation','colorRate']){
    const c=auto[k];c.left-=dt;
    if(c.left<=0){c.target=between(c.lo,c.hi);c.left=between(5,17);}
    c.v+=(c.target-c.v)*(1-Math.exp(-dt/c.tau));
   }
-  if(!manualCamera()&&!dragging)auto.az=(auto.az+auto.azSpeed.v*dt)%(2*Math.PI);
+  evolveTumble(dt);
  }
  const neutral=[Math.atan2(.517,1.03),Math.atan2(.662,Math.hypot(1.03,.517)),.71,1,1,1,0];
  function seed(){
@@ -570,7 +599,7 @@ function start(){if(!gl)throw Error('WebGL 2 unavailable on this device.');let p
    gl.viewport(0,0,canvas.width,canvas.height);gl.uniform2f(u.resolution,canvas.width,canvas.height);
    gl.uniform3fv(u.slow,vec(0,a));gl.uniform3fv(u.fast,vec(3,a*.8));gl.uniform3fv(u.tint,vec(6,1));
    const pose=globalPose();gl.uniform3fv(u.globalC,pose.slice(0,3));gl.uniform3fv(u.globalWarp,pose.slice(3,6));gl.uniform1f(u.globalTwist,pose[6]);
-   gl.uniform1f(u.hue,colorClock);gl.uniform1f(u.zoom,+$('zoom').value);gl.uniform1i(u.flyThrough,flyView()?1:0);gl.uniform1f(u.cameraDistance,flyDistance());gl.uniform2f(u.angles,auto.az,auto.elevation.v);
+   gl.uniform1f(u.hue,colorClock);gl.uniform1f(u.zoom,+$('zoom').value);gl.uniform1i(u.flyThrough,flyView()?1:0);gl.uniform1f(u.cameraDistance,flyDistance());gl.uniformMatrix3fv(u.cameraBasis,false,orientationBasis(auto.q));
    const [pa,pb,pblend]=colors();gl.uniform1f(u.paletteMode,pa);gl.uniform1f(u.paletteNext,pb);gl.uniform1f(u.paletteBlend,pblend);gl.uniform4fv(u.growth0,g.slice(0,4));gl.uniform4fv(u.growth1,g.slice(4));
    const lod=renderLOD();gl.uniform1f(u.pulse,pulse);gl.uniform1i(u.detail,detailLevel());gl.uniform1f(u.dentAmp,dentAmp*(1+.5*energy));gl.uniform1f(u.energy,energy);gl.uniform4fv(u.hard0,hard.slice(0,4));gl.uniform4fv(u.hard1,hard.slice(4));gl.uniform2fv(u.shockUV,shock.uv);gl.uniform1f(u.shockAge,shock.age);gl.uniform1f(u.shockAmp,shock.amp);gl.uniform4fv(u.marks,markBuf);gl.uniform1fv(u.markHue,markHueBuf);gl.uniform1f(u.time,bgTime);gl.uniform3fv(u.pulsePos,pulsePos);gl.uniform1i(u.lodIterations,lod.iterations);gl.uniform1i(u.lodSteps,lod.steps);gl.uniform1f(u.lodNormal,lod.normal);
    gl.drawArrays(gl.TRIANGLES,0,3);dirty=false;
@@ -585,9 +614,9 @@ function start(){if(!gl)throw Error('WebGL 2 unavailable on this device.');let p
  $('stop').onclick=()=>setMode('stopped');
  $('pause').onclick=()=>setMode(mode==='paused'?'running':'paused');
  $('reset').onclick=()=>{
-  const view=manualCamera()?[auto.az,auto.elevation.v]:null;
+  const view=manualCamera()?auto.q.slice():null;
   cancelHolds();seed();resetHud();
-  if(view){auto.az=view[0];auto.elevation.v=view[1];}
+  if(view){auto.q=view;auto.spinGain=0;}
   prev=performance.now();wake();
  };
  function zoom(v){poke();$('zoom').value=clamp(v,.65,16);$('zoomValue').value=(+$('zoom').value).toFixed(2)+'×';wake();}
@@ -596,7 +625,7 @@ function start(){if(!gl)throw Error('WebGL 2 unavailable on this device.');let p
  $('intensity').oninput=()=>{$('intensityValue').value=intensity().toFixed(2)+'×';wake();};
  $('mutationFrequency').oninput=()=>{const frequency=mutationFrequency();$('mutationValue').value=frequency===0?'Off':frequency.toFixed(1)+'×';if(frequency===0)resetMutation();};
  $('experience').onchange=()=>{cancelHolds();clearGesture();prev=performance.now();wake();};
- $('cameraMode').onchange=()=>{cancelHolds();wake();};
+ $('cameraMode').onchange=()=>{cancelHolds();auto.spinGain=0;wake();};
  $('viewMode').onchange=()=>{frameEMA=42;lastDraw=0;wake();};
  $('palette').onchange=wake;
  // Autonomous-mode perturbation. Sites are bistable (self-gain above 1), so a kick
@@ -612,17 +641,10 @@ function start(){if(!gl)throw Error('WebGL 2 unavailable on this device.');let p
   for(let i=3;i<6;i++)channels[i].v=clamp(channels[i].v+rand()*.9*strength,-1,1);
   pulse=Math.min(1,pulse+.85*strength);pulsePos=weights.p;strike(weights,x,y,strength>1);wake();
  }
- function turnFree(dx,dy){
-  coach('drag');
-  auto.az=(auto.az+dx+2*Math.PI)%(2*Math.PI);
-  auto.elevation.v=clamp(auto.elevation.v+dy,-1.20,1.20);auto.elevation.target=auto.elevation.v;
-  wake();
- }
  function rotate(dx,dy){
   if(!manualCamera())return;
   coach('drag');
-  auto.az=(auto.az+dx)%(2*Math.PI);
-  auto.elevation.v=clamp(auto.elevation.v+dy,-1.20,1.20);
+  auto.q=qNormalize(qMultiply(auto.q,qDelta(-dy,dx,0)));
   wake();
  }
  $('zoomOut').onclick=()=>zoom(+$('zoom').value/1.15);$('zoomIn').onclick=()=>zoom(+$('zoom').value*1.15);
@@ -693,7 +715,7 @@ function start(){if(!gl)throw Error('WebGL 2 unavailable on this device.');let p
   if(manualCamera()){rotate(dx*.00785,dy*.00785);return;}
   if(mode!=='running')return;
   if(!point.sculpting){
-   point.sculpting=true;dragging=true;
+   point.sculpting=true;dragging=true;auto.spinGain=0;
    if(interactive()&&!gestureActive())prev=performance.now();
    const weights=gesturePoint(point.x,point.y);
    recordKick(weights,true);strike(weights,point.x,point.y,true);
@@ -744,9 +766,7 @@ function start(){if(!gl)throw Error('WebGL 2 unavailable on this device.');let p
   for(let i=0;i<8;i++){const m=meta[i];m.flash*=.86;
    if(m.kickT>0&&now-m.kickT>6000){const flipped=Math.sign(sites[i].v)!==m.before;m.trace=flipped;if(flipped){flips++;music.flip();}m.kickT=-1;}}
   if(hud.hidden)return;lastHud=now;
-  const az=auto.az,el=auto.elevation.v,e=[Math.sin(az)*Math.cos(el),Math.sin(el),Math.cos(az)*Math.cos(el)],rd=e.map(v=>-v);
-  let rt=[-rd[2],0,rd[0]];const L=Math.hypot(...rt)||1;rt=rt.map(v=>v/L);
-  const up=[rt[1]*rd[2]-rt[2]*rd[1],rt[2]*rd[0]-rt[0]*rd[2],rt[0]*rd[1]-rt[1]*rd[0]];
+  const basis=orientationBasis(auto.q),rt=basis.slice(0,3),up=basis.slice(3,6),rd=basis.slice(6,9).map(v=>-v);
   const dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
   const pts=sites.map((s,i)=>{const P=[i&1?1:-1,i&2?1:-1,i&4?1:-1];return {i,x:dot(P,rt)*30,y:-dot(P,up)*30,z:dot(P,rd)};});
   let h='';
