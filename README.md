@@ -29,7 +29,7 @@ Open `index.html` in a WebGL 2-capable browser. The sculpture begins evolving au
 - WebGL 2 and GLSL
 - Ray-marched, spatially modulated cubic Julia field, with orbit-trap colouring, soft shadows and a glow aura
 - Nebula clouds, light rays, parallax starfield and drifting motes, drawn only where the crystal isn't
-- Adaptive resolution: on Auto, the pixel count follows the device's frame rate
+- Adaptive detail and resolution: on Auto, shading detail and then pixel count follow the device's frame rate
 - Generative Web Audio music; no audio files
 - Continuous stochastic geometric drift and coupled local evolution
 - Independent color transitions and autonomous camera movement
@@ -37,6 +37,10 @@ Open `index.html` in a WebGL 2-capable browser. The sculpture begins evolving au
 - No external libraries, assets, servers or API keys required
 
 ## Version
+
+**v2.2 — Adaptive detail**
+
+Three detail levels (Light, Balanced, Full). On Auto the page lowers shading detail before resolution when frames slow, and raises it again when there is headroom. Lighter default on phones and modest GPUs such as Chromebooks.
 
 **v2.1 — Space and sound**
 
