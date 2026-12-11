@@ -146,7 +146,7 @@ void main(){
    float lo=max(t-eps*2.5,-b-sqrt(disc)),hi=t;
    for(int i=0;i<5;i++){float m=.5*(lo+hi);if(field(o+rd*m)<eps)hi=m;else lo=m;}
    t=hi;p=o+rd*t;
-   float e=max(lodNormal,pixel*.6);
+   float e=max(lodNormal,pixel*1.2);
    vec3 k1=vec3(1,-1,-1),k2=vec3(-1,-1,1),k3=vec3(-1,1,-1),k4=vec3(1,1,1);
    vec3 n=k1*field(p+e*k1)+k2*field(p+e*k2)+k3*field(p+e*k3)+k4*field(p+e*k4);
    n=length(n)>1e-8?normalize(n):-rd;
@@ -156,7 +156,7 @@ void main(){
    float back=max(0.,dot(n,l2));
    float ao=0.;for(int i=1;i<=5;i++){float hh=.035*float(i);ao+=(hh-field(p+n*hh))/hh;}
    ao=clamp(1.-.16*ao,.35,1.);
-   float cav=clamp(.5+30.*field(p+n*.012),0.,1.);ao*=.55+.45*cav;
+   float co=max(.012,pixel*1.6),cav=clamp(.5+.36/co*field(p+n*co),0.,1.);ao*=.55+.45*cav;
    float fres=pow(1.-clamp(dot(n,-rd),0.,1.),3.);
    vec3 w=clamp(.5+.30*p,0.,1.);
    float q=hue+.12*p.x-.10*p.y+.11*p.z+.065*localGrowth(w)+.065*dot(tint,w)+.32*tr.y;
@@ -170,7 +170,7 @@ void main(){
    lit+=vec3(1.,.96,.9)*spec*.9;
    lit+=base*vein*.18;
    float near=exp(-length(p-pulsePos)*1.6);lit+=pal(q+.5)*pulse*near*1.5;
-   float edge=clamp(length(fwidth(n))*1.6,0.,1.);lit*=1.-.45*edge;
+   float edge=clamp(length(fwidth(n))*1.6,0.,1.)*smoothstep(380.,900.,min(resolution.x,resolution.y));lit*=1.-.45*edge;
    col=lit+glowCol*glow*.25;
   }else col+=glowCol*(glow*.55+exp(-mind*45.)*.10);
  }
@@ -502,7 +502,7 @@ function start(){if(!gl)throw Error('WebGL 2 unavailable on this device.');let p
  dockToggle.onclick=()=>setDockCollapsed(!stage.classList.contains('dock-collapsed'));
  function resizeView(){
   const rect=stage.getBoundingClientRect(),w=Math.max(1,rect.width),h=Math.max(1,rect.height);
-  const setting=$('quality').value,budget=setting==='auto'?(coarse||Math.min(w,h)<480?480:800):+setting;
+  const setting=$('quality').value,budget=setting==='auto'?(coarse||Math.min(w,h)<480?640:800):+setting;
   const factor=Math.min(Math.max(1,window.devicePixelRatio||1),budget/Math.sqrt(w*h),1920/Math.max(w,h));
   const width=Math.max(2,Math.round(w*factor)),height=Math.max(2,Math.round(h*factor));
   if(canvas.width!==width||canvas.height!==height){canvas.width=width;canvas.height=height;}
