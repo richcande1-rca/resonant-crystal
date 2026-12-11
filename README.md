@@ -20,7 +20,8 @@ Open `index.html` in a WebGL 2-capable browser. The sculpture begins evolving au
 - Pinch, use the zoom slider, or press + / − to change scale.
 - Choose Interactive in the controls to sculpt from stillness: tap, hold, drag and swipe.
 - Music starts with your first touch: an ambient pad, with bells that answer each tap. The speaker button or M turns it off.
-- First-time visitors get quiet step-by-step prompts; they return after 25 seconds of no interaction.
+- Each touch adds energy; keep touching and more happens. The instrument panel shows the level.
+- First-time visitors get quiet step-by-step prompts, once per visit.
 - Press C to toggle controls or F for fullscreen. Adjust resolution if your device struggles to render smoothly.
 
 ## Technology
@@ -37,6 +38,10 @@ Open `index.html` in a WebGL 2-capable browser. The sculpture begins evolving au
 - No external libraries, assets, servers or API keys required
 
 ## Version
+
+**v2.4 — Energy**
+
+Touches build energy that drains slowly: strikes hit harder, evolution and colour speed up, mutation bursts come more often, the glow brightens and the music opens up. Past about half energy the crystal strikes itself. Walk-up prompts now run once per visit.
 
 **v2.3 — Strike**
 
