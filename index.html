@@ -36,12 +36,25 @@ small{color:var(--muted);font-size:11px}#status{color:var(--muted);font-size:12p
 .iconbtn[aria-pressed=true]{border-color:var(--accent);color:var(--accent)}#help{font-size:20px;font-weight:600}
 @media(max-width:480px){#hud{width:150px}#hud svg{height:108px}}
 @media(prefers-reduced-motion:reduce){#intro{transition:none}}
+#coach{position:absolute;inset:0;z-index:2;pointer-events:none;transition:opacity .5s}#coach.gone{opacity:0}
+#coach .ring{position:absolute;left:50%;top:50%;width:110px;height:110px;margin:-55px 0 0 -55px;border:1.5px solid #83e1d7aa;border-radius:50%;animation:ping 2.6s ease-out infinite}
+#coach .ring.two{display:none}#coach.noring .ring{display:none}
+#coach .bubble{position:absolute;left:50%;top:calc(50% + 96px);transform:translateX(-50%);display:flex;align-items:center;gap:12px;background:#101624e0;border:1px solid var(--line);border-radius:999px;padding:9px 18px;font-size:clamp(15px,3.6vw,18px);font-weight:500;letter-spacing:.01em;white-space:nowrap;box-shadow:0 8px 28px #0008;animation:breathe 3.4s ease-in-out infinite}
+#coach .bubble svg{width:24px;height:24px;flex:none;fill:none;stroke:var(--accent);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+@keyframes ping{0%{transform:scale(.35);opacity:.95}100%{transform:scale(1.7);opacity:0}}
+@keyframes breathe{0%,100%{opacity:.78}50%{opacity:1}}
+#cheer{position:absolute;z-index:3;left:50%;top:22%;white-space:nowrap;transform:translateX(-50%);font-size:clamp(26px,6vw,44px);font-weight:800;color:#fff;text-shadow:0 0 24px var(--accent),0 2px 8px #000;pointer-events:none;opacity:0;transition:opacity .25s,transform .6s}
+#cheer.show{opacity:1;transform:translateX(-50%) scale(1.08)}
+#sound.off svg .wave{display:none}#sound.off svg .x{display:inline}#sound svg .x{display:none}
+@media(prefers-reduced-motion:reduce){#coach .ring,#coach .bubble{animation:none}#coach .ring.two{display:none}}
 @media(max-width:480px){#panel{left:max(10px,env(safe-area-inset-left));right:max(10px,env(safe-area-inset-right));width:auto;padding:12px}label{grid-template-columns:minmax(85px,1fr) minmax(90px,1.15fr) auto}}
 </style>
 <main id="stage" class="dock-collapsed"><canvas id="view" tabindex="0" aria-label="Resonant Crystal; drag to turn, tap or Space to perturb, pinch or plus and minus to zoom, ? for help, H for the instrument panel, C for controls" width="640" height="640"></canvas>
-<div id="toolbar"><button id="help" class="iconbtn" aria-label="How to use" title="How to use (?)">?</button><button id="hudBtn" class="iconbtn" aria-label="Show instrument panel" aria-pressed="false" title="Instrument panel (H)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z M12 12l8-4.5 M12 12v9 M12 12L4 7.5"/></svg></button><button id="settings" class="iconbtn" aria-label="Show controls" aria-controls="panel" aria-expanded="false" title="Controls (C)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/><circle cx="8" cy="6" r="2" fill="#182131"/><circle cx="16" cy="12" r="2" fill="#182131"/><circle cx="10" cy="18" r="2" fill="#182131"/></svg></button></div>
+<div id="toolbar"><button id="sound" class="iconbtn" aria-label="Turn music off" aria-pressed="true" title="Music (M)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path class="wave" d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"/><path class="x" d="M16 9l5 6M21 9l-5 6"/></svg></button><button id="help" class="iconbtn" aria-label="How to use" title="How to use (?)">?</button><button id="hudBtn" class="iconbtn" aria-label="Show instrument panel" aria-pressed="false" title="Instrument panel (H)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z M12 12l8-4.5 M12 12v9 M12 12L4 7.5"/></svg></button><button id="settings" class="iconbtn" aria-label="Show controls" aria-controls="panel" aria-expanded="false" title="Controls (C)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/><circle cx="8" cy="6" r="2" fill="#182131"/><circle cx="16" cy="12" r="2" fill="#182131"/><circle cx="10" cy="18" r="2" fill="#182131"/></svg></button></div>
 <div id="zoomDock" role="group" aria-label="Playback and zoom controls"><div class="playback"><div id="playbackControls" hidden role="group" aria-label="Playback controls"><button id="start">Start</button><button id="stop" disabled>Stop</button><button id="pause" disabled>Pause</button></div><button id="dockToggle" aria-label="Expand bottom controls" aria-expanded="false" aria-controls="playbackControls zoomControls speedControls" title="Expand bottom controls">⌃</button></div><div id="zoomControls" hidden class="zoomrow" role="group" aria-label="Zoom controls"><button id="zoomOut" aria-label="Zoom out">−</button><label>Zoom <input id="zoom" type="range" min="0.65" max="4" step="0.05" value="1"><output id="zoomValue">1.00×</output></label><button id="zoomIn" aria-label="Zoom in">+</button></div><div id="speedControls" hidden class="speedrow"><label>Speed <input id="timeScale" type="range" min="0.05" max="3" step="0.05" value="0.5"><output id="timeValue" for="timeScale">0.50×</output></label></div></div>
 <div id="toast" role="status" hidden></div>
+<div id="coach" class="gone" aria-live="polite"><div class="ring"></div><div class="ring two"></div><div class="bubble"><svg id="coachIcon" viewBox="0 0 36 36" aria-hidden="true"></svg><span id="coachText"></span></div></div>
+<div id="cheer" aria-hidden="true"></div>
 <div id="intro" hidden><div class="card" role="note" aria-label="How to use">
 <div class="row"><svg viewBox="0 0 36 36" aria-hidden="true"><path d="M6 18h24M10 14l-4 4 4 4M26 14l4 4-4 4"/></svg><div><b>Drag</b> to turn the crystal</div></div>
 <div class="row"><svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="3"/><circle cx="18" cy="18" r="8" opacity=".6"/><circle cx="18" cy="18" r="13" opacity=".3"/></svg><div><b>Tap</b> to perturb it. Hold for a stronger push</div></div>
@@ -49,7 +62,7 @@ small{color:var(--muted);font-size:11px}#status{color:var(--muted);font-size:12p
 <small>Some perturbations fade. Some leave a lasting change. The cube button shows which. For hands-on sculpting, choose Interactive in the controls.</small>
 </div></div>
 <div id="hud" hidden aria-live="off"><svg id="cube" viewBox="-60 -55 120 110" aria-hidden="true"></svg><div id="hudText"></div><small>Corners are the eight growth sites: warm and cool are their two states. A white ring marks a site a tap flipped for good.</small></div>
-<section id="panel" aria-label="Artwork controls" hidden><div class="heading"><div><div class="version">Geometry of Repetition · v2.0</div><h1>Resonant Crystal</h1></div><button id="dismiss" aria-label="Close controls">×</button></div><nav><button id="reset">Reset crystal</button><button id="full" aria-label="Enter fullscreen" title="Fullscreen">Fullscreen</button></nav><fieldset><legend>Display</legend><label>Resolution <select id="quality"><option value="auto" selected>Auto · device</option><option value="256">Low · 256</option><option value="360">Economy · 360</option><option value="540">Sharp · 540</option><option value="640">Studio · 640</option><option value="720">HD · 720</option><option value="960">Ultra · 960</option></select></label></fieldset><fieldset><legend>Artistic controls</legend><label>Experience <select id="experience"><option value="auto" selected>Autonomous</option><option value="touch">Interactive · stasis</option></select></label><label>Camera <select id="cameraMode"><option value="auto" selected>Autonomous</option><option value="manual">Manual · drag to rotate</option></select></label><label>Color family <select id="palette"><option value="auto" selected>Autonomous gradients</option><option value="0">Spectrum</option><option value="1">Ocean / aurora</option><option value="2">Ember / gold</option><option value="3">Amethyst / ice</option></select></label><label>Structural intensity <input id="intensity" type="range" min="0.1" max="1.5" step="0.05" value="1"><output id="intensityValue" for="intensity">1.00×</output></label><label>Mutation frequency <input id="mutationFrequency" type="range" min="0" max="3" step="0.1" value="1"><output id="mutationValue" for="mutationFrequency">1.0×</output></label></fieldset><div id="status" role="status"></div><small>Autonomous mode: drag to turn the crystal (the camera resumes its own drift when you let go); tap to perturb it, hold longer for a stronger push, Space for the centre. ? shows help; H shows the instrument panel of the eight growth sites. Interactive mode starts from stillness: tap to deform nearby regions, press and hold to continuously sculpt, drag to move the disturbance, swipe to impart momentum, and pinch to zoom. Release to let the motion settle. Motion settles into a new shape. Autonomous mode is unchanged. In interactive mode, camera drag becomes sculpting; manual camera arrow keys still work. The bottom dock starts collapsed. Expand it using the arrow to access Start, Stop, Pause, Zoom and Speed. Use the zoom slider, pinch or +/− to zoom; use the settings icon to open or close controls. C toggles controls, F toggles fullscreen. Speed (time dilation) scales all autonomous motion together. Manual camera: drag or use arrow keys to rotate; pinch still zooms. A chosen color family retains its internal color cycling. Structural intensity scales deformation, not speed. Mutation frequency controls spontaneous bursts of geometric evolution; zero disables bursts. Reset crystal generates a fresh sculpture without changing your settings or running state. Auto resolution uses a smaller pixel budget on phones.</small></section></main>
+<section id="panel" aria-label="Artwork controls" hidden><div class="heading"><div><div class="version">Geometry of Repetition · v2.1</div><h1>Resonant Crystal</h1></div><button id="dismiss" aria-label="Close controls">×</button></div><nav><button id="reset">Reset crystal</button><button id="full" aria-label="Enter fullscreen" title="Fullscreen">Fullscreen</button></nav><fieldset><legend>Display</legend><label>Resolution <select id="quality"><option value="auto" selected>Auto · device</option><option value="256">Low · 256</option><option value="360">Economy · 360</option><option value="540">Sharp · 540</option><option value="640">Studio · 640</option><option value="720">HD · 720</option><option value="960">Ultra · 960</option></select></label></fieldset><fieldset><legend>Artistic controls</legend><label>Experience <select id="experience"><option value="auto" selected>Autonomous</option><option value="touch">Interactive · stasis</option></select></label><label>Camera <select id="cameraMode"><option value="auto" selected>Autonomous</option><option value="manual">Manual · drag to rotate</option></select></label><label>Color family <select id="palette"><option value="auto" selected>Autonomous gradients</option><option value="0">Spectrum</option><option value="1">Ocean / aurora</option><option value="2">Ember / gold</option><option value="3">Amethyst / ice</option></select></label><label>Structural intensity <input id="intensity" type="range" min="0.1" max="1.5" step="0.05" value="1"><output id="intensityValue" for="intensity">1.00×</output></label><label>Mutation frequency <input id="mutationFrequency" type="range" min="0" max="3" step="0.1" value="1"><output id="mutationValue" for="mutationFrequency">1.0×</output></label></fieldset><div id="status" role="status"></div><small>Autonomous mode: drag to turn the crystal (the camera resumes its own drift when you let go); tap to perturb it, hold longer for a stronger push, Space for the centre. ? shows help; H shows the instrument panel of the eight growth sites; M or the speaker turns the music on or off. Interactive mode starts from stillness: tap to deform nearby regions, press and hold to continuously sculpt, drag to move the disturbance, swipe to impart momentum, and pinch to zoom. Release to let the motion settle. Motion settles into a new shape. Autonomous mode is unchanged. In interactive mode, camera drag becomes sculpting; manual camera arrow keys still work. The bottom dock starts collapsed. Expand it using the arrow to access Start, Stop, Pause, Zoom and Speed. Use the zoom slider, pinch or +/− to zoom; use the settings icon to open or close controls. C toggles controls, F toggles fullscreen. Speed (time dilation) scales all autonomous motion together. Manual camera: drag or use arrow keys to rotate; pinch still zooms. A chosen color family retains its internal color cycling. Structural intensity scales deformation, not speed. Mutation frequency controls spontaneous bursts of geometric evolution; zero disables bursts. Reset crystal generates a fresh sculpture without changing your settings or running state. Auto resolution uses a smaller pixel budget on phones.</small></section></main>
 <script>
 'use strict';
 const $=id=>document.getElementById(id),canvas=$('view'),status=$('status');
@@ -67,7 +80,7 @@ uniform float lodNormal;
 uniform float hue,zoom,paletteMode,paletteNext,paletteBlend;
 uniform vec2 angles;
 uniform vec4 growth0,growth1;
-uniform float pulse;uniform vec3 pulsePos;
+uniform float pulse,time;uniform vec3 pulsePos;
 float localGrowth(vec3 w){
  vec4 a=mix(growth0,growth1,w.z);
  return mix(mix(a.x,a.y,w.x),mix(a.z,a.w,w.x),w.y);
@@ -109,19 +122,35 @@ vec3 pal(float q){vec3 c=palette(q,paletteMode);return paletteBlend>0.?mix(c,pal
 float hash(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
 float shadow(vec3 p,vec3 l,float k){
  float s=1.,t=.05;
- for(int i=0;i<22;i++){float h=field(p+l*t);s=min(s,k*h/t);t+=clamp(h,.04,.3);if(s<.02||t>3.)break;}
+ for(int i=0;i<14;i++){float h=field(p+l*t);s=min(s,k*h/t);t+=clamp(h,.06,.35);if(s<.02||t>3.)break;}
  s=clamp(s,0.,1.);return s*s*(3.-2.*s);
 }
 vec3 aces(vec3 x){return clamp((x*(2.51*x+.03))/(x*(2.43*x+.59)+.14),0.,1.);}
+float vnoise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);float a=hash(i),b=hash(i+vec2(1,0)),c=hash(i+vec2(0,1)),d=hash(i+vec2(1,1));return mix(mix(a,b,f.x),mix(c,d,f.x),f.y);}
+float fbm(vec2 p){float v=0.,a=.5;for(int i=0;i<4;i++){v+=a*vnoise(p);p=mat2(1.6,1.2,-1.2,1.6)*p;a*=.5;}return v;}
 vec3 backdrop(vec2 uv){
  float r=length(uv);
- vec3 deep=vec3(.006,.008,.018),haze=pal(hue+.55)*.055;
- vec3 col=mix(deep,deep+haze,exp(-r*r*.30));
- float swirl=.5+.5*sin(2.3*uv.x+1.7*sin(1.3*uv.y+6.2831853*hue)+angles.x);
- col+=pal(hue+.8)*.018*swirl*exp(-r*.55);
- vec2 sv=uv*9.+angles*vec2(3.,2.),cell=floor(sv),f=fract(sv)-.5;
- float h=hash(cell);
- if(h>.955){vec2 o=vec2(hash(cell+7.1),hash(cell+3.7))-.5;float d=length(f-o*.6);col+=vec3(.75,.82,1.)*smoothstep(.06,0.,d)*(h-.955)*9.;}
+ vec2 par=angles*vec2(.9,.6);
+ vec3 col=vec3(.006,.008,.018)+pal(hue+.55)*.05*exp(-r*r*.3);
+ // Nebula: two drifting cloud layers in the current palette, with darker dust lanes.
+ vec2 np=uv*.55+par*.35+vec2(time*.012,time*.007);
+ float n1=fbm(np),n2=fbm(np*1.9+vec2(4.1,1.3)-time*.01);
+ float neb=smoothstep(.38,.9,n1)*.9+smoothstep(.5,1.,n2)*.6;
+ col+=mix(pal(hue+.7),pal(hue+.35),n2)*neb*.34*(.55+.45*exp(-r*.4));
+ col*=1.-.55*smoothstep(.5,.8,fbm(np*2.3+7.7));
+ // Soft light rays fanning out from behind the crystal.
+ float ang=atan(uv.y,uv.x);
+ float rays=vnoise(vec2(ang*6.,time*.15))*vnoise(vec2(ang*13.+3.,-time*.1));
+ col+=pal(hue+.12)*rays*rays*.32*exp(-r*.75)*smoothstep(.25,1.1,r);
+ // Three parallax star layers that twinkle; a few take the palette's colour.
+ for(int L=0;L<3;L++){
+  float fl=float(L);vec2 sv=uv*(7.+fl*5.)+par*(1.+fl*1.6)+fl*17.3,cell=floor(sv),f=fract(sv)-.5;float h=hash(cell+fl*3.1);
+  if(h>.93+fl*.015){vec2 o=vec2(hash(cell+7.1),hash(cell+3.7))-.5;float d=length(f-o*.7),tw=.6+.4*sin(time*(1.5+h*3.)+h*40.);
+   col+=mix(vec3(.75,.82,1.),pal(h*3.),.35)*smoothstep(.07-fl*.015,0.,d)*tw*(h-.9)*(9.-fl*2.);}
+ }
+ // Slow drifting motes.
+ vec2 mp=uv*3.+vec2(time*.05,-time*.08)+par*2.5,mc=floor(mp),mf=fract(mp)-.5;float mh=hash(mc+11.);
+ if(mh>.9){vec2 o=vec2(hash(mc+2.3),hash(mc+5.9))-.5;col+=pal(hue+mh)*smoothstep(.12,0.,length(mf-o*.6))*.14;}
  return col;
 }
 void main(){
@@ -130,10 +159,10 @@ void main(){
  vec3 rd=-normalize(eye),rt=normalize(cross(rd,vec3(0,1,0))),up=cross(rt,rd),o=eye+rt*uv.x+up*uv.y;
  float pixel=3.65/(min(resolution.x,resolution.y)*zoom),eps=clamp(pixel*.32,.00035,.004);
  float b=dot(o,rd),disc=b*b-dot(o,o)+2.65*2.65;
- vec3 col=backdrop(uv);
+ vec3 col=vec3(0);bool hit=false;float glow=0.,mind=1.;
  vec3 glowCol=pal(hue+.12)*(1.+2.2*pulse);
  if(disc>=0.){
-  float t=-b-sqrt(disc),end=-b+sqrt(disc),mind=1.,glow=0.;vec3 p=vec3(0);bool hit=false;
+  float t=-b-sqrt(disc),end=-b+sqrt(disc);vec3 p=vec3(0);
   for(int i=0;i<140;i++){
    if(i>=lodSteps||t>=end)break;
    p=o+rd*t;float h=field(p);mind=min(mind,h);
@@ -154,8 +183,8 @@ void main(){
    vec3 l=normalize(vec3(-3,5,4)),l2=normalize(vec3(4,-1,-2));
    float ndl=max(0.,dot(n,l)),sh=ndl>0.?shadow(p+n*.03,l,6.):0.;
    float back=max(0.,dot(n,l2));
-   float ao=0.;for(int i=1;i<=5;i++){float hh=.035*float(i);ao+=(hh-field(p+n*hh))/hh;}
-   ao=clamp(1.-.16*ao,.35,1.);
+   float ao=0.;for(int i=1;i<=3;i++){float hh=.055*float(i);ao+=(hh-field(p+n*hh))/hh;}
+   ao=clamp(1.-.26*ao,.35,1.);
    float co=max(.012,pixel*1.6),cav=clamp(.5+.36/co*field(p+n*co),0.,1.);ao*=.55+.45*cav;
    float fres=pow(1.-clamp(dot(n,-rd),0.,1.),3.);
    vec3 w=clamp(.5+.30*p,0.,1.);
@@ -172,8 +201,9 @@ void main(){
    float near=exp(-length(p-pulsePos)*1.6);lit+=pal(q+.5)*pulse*near*1.5;
    float edge=clamp(length(fwidth(n))*1.6,0.,1.)*smoothstep(380.,900.,min(resolution.x,resolution.y));lit*=1.-.45*edge;
    col=lit+glowCol*glow*.25;
-  }else col+=glowCol*(glow*.55+exp(-mind*45.)*.10);
+  }
  }
+ if(!hit){col=backdrop(uv);if(disc>=0.)col+=glowCol*(glow*.55+exp(-mind*45.)*.10);}
  col=aces(col*1.0);
  col=pow(col,vec3(.92));
  vec2 q2=gl_FragCoord.xy/resolution;col*=.72+.28*pow(16.*q2.x*q2.y*(1.-q2.x)*(1.-q2.y),.2);
@@ -182,7 +212,7 @@ void main(){
 }`;
 function shader(type,source){let s=gl.createShader(type);gl.shaderSource(s,source);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(s));return s;}
 function start(){if(!gl)throw Error('WebGL 2 unavailable on this device.');let p=gl.createProgram();gl.attachShader(p,shader(gl.VERTEX_SHADER,vs));gl.attachShader(p,shader(gl.FRAGMENT_SHADER,fs));gl.linkProgram(p);if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(p));gl.useProgram(p);gl.bindVertexArray(gl.createVertexArray());
- const u=Object.fromEntries(['resolution','slow','fast','tint','hue','zoom','angles','paletteMode','paletteNext','paletteBlend','growth0','growth1','globalC','globalWarp','globalTwist','lodIterations','lodSteps','lodNormal','pulse','pulsePos'].map(k=>[k,gl.getUniformLocation(p,k)]));
+ const u=Object.fromEntries(['resolution','slow','fast','tint','hue','zoom','angles','paletteMode','paletteNext','paletteBlend','growth0','growth1','globalC','globalWarp','globalTwist','lodIterations','lodSteps','lodNormal','pulse','pulsePos','time'].map(k=>[k,gl.getUniformLocation(p,k)]));
  // Local growth sites exchange influence with adjacent sites on a cube.
  const rand=()=>Math.random()*2-1,clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
  let sites,channels,global,clock=0,globalClock=0,colorClock=0,palettePhase=0,mode='stopped',prev=performance.now(),last=0,dirty=true,raf=0,auto;
@@ -191,7 +221,7 @@ function start(){if(!gl)throw Error('WebGL 2 unavailable on this device.');let p
  const ranges=[[-.50,1.40],[-.18,1.12],[.54,1.08],[.64,1.50],[.64,1.50],[.64,1.50],[-1.15,1.15]];
  let paletteCurrent=0,paletteNext=1;
  let mutation=null,mutationWait=null,mutationPulse=0;
- let pulse=0,pulsePos=[0,0,0],dragging=false;
+ let bgTime=0,pulse=0,pulsePos=[0,0,0],dragging=false;
  function nextPalette(current){return (current+1+Math.floor(Math.random()*3))%4;}
  function drive(){const sign=Math.random()<.5?-1:1;return sign*(.12+Math.random()*.24);}
  function steer(dt){
@@ -250,7 +280,7 @@ function start(){if(!gl)throw Error('WebGL 2 unavailable on this device.');let p
   if(heldDt<=0)return;
   point.held=true;
   const weights=gesturePoint(point.x,point.y),dominant=weights.indexOf(1);
-  if(!point.recorded){recordKick(weights);point.recorded=true;}
+  if(!point.recorded){recordKick(weights,true);point.recorded=true;}
   pulse=Math.max(pulse,.6);pulsePos=weights.p;
   if(!point.holdSign)point.holdSign=sites[dominant].v>.45?-1:1;
   // Reverse the applied force near the soft limits rather than saturating forever.
@@ -411,6 +441,7 @@ function start(){if(!gl)throw Error('WebGL 2 unavailable on this device.');let p
   const active=mode==='running'&&(!interactive()||interactiveActive());
   if(active&&now-last<1000/24&&!dirty){raf=requestAnimationFrame(tick);return;}
   const previous=prev,realDt=Math.max(0,(now-prev)/1000),dt=realDt*clamp(+$('timeScale').value,.05,3);prev=now;last=now;
+  if(mode==='running'){bgTime+=Math.min(realDt,.25)*clamp(+$('timeScale').value,.05,3);dirty=true;}
   if(pulse>0){pulse*=Math.exp(-realDt/1.4);if(pulse<.004)pulse=0;dirty=true;}
   if(mode==='running'&&interactive()){
    if(active)advanceHeldGesture(dt,now,previous);
@@ -430,8 +461,9 @@ function start(){if(!gl)throw Error('WebGL 2 unavailable on this device.');let p
    const pose=globalPose();gl.uniform3fv(u.globalC,pose.slice(0,3));gl.uniform3fv(u.globalWarp,pose.slice(3,6));gl.uniform1f(u.globalTwist,pose[6]);
    gl.uniform1f(u.hue,colorClock);gl.uniform1f(u.zoom,+$('zoom').value);gl.uniform2f(u.angles,auto.az,auto.elevation.v);
    const [pa,pb,pblend]=colors();gl.uniform1f(u.paletteMode,pa);gl.uniform1f(u.paletteNext,pb);gl.uniform1f(u.paletteBlend,pblend);gl.uniform4fv(u.growth0,g.slice(0,4));gl.uniform4fv(u.growth1,g.slice(4));
-   const lod=renderLOD();gl.uniform1f(u.pulse,pulse);gl.uniform3fv(u.pulsePos,pulsePos);gl.uniform1i(u.lodIterations,lod.iterations);gl.uniform1i(u.lodSteps,lod.steps);gl.uniform1f(u.lodNormal,lod.normal);
+   const lod=renderLOD();gl.uniform1f(u.pulse,pulse);gl.uniform1f(u.time,bgTime);gl.uniform3fv(u.pulsePos,pulsePos);gl.uniform1i(u.lodIterations,lod.iterations);gl.uniform1i(u.lodSteps,lod.steps);gl.uniform1f(u.lodNormal,lod.normal);
    gl.drawArrays(gl.TRIANGLES,0,3);dirty=false;
+   if(active)adapt(now);else lastDraw=0;
    status.textContent=(mode==='running'&&interactive()?((gestureActive()||heldPointer()?.held)?'Sculpting':'Stasis'):mode[0].toUpperCase()+mode.slice(1))+' · Global '+globalClock.toFixed(1)+' s · Local '+clock.toFixed(1)+' s · '+canvas.width+'×'+canvas.height+' · '+lod.name;
   }
   if(mode==='running'&&(!interactive()||interactiveActive()))raf=requestAnimationFrame(tick);
@@ -447,7 +479,7 @@ function start(){if(!gl)throw Error('WebGL 2 unavailable on this device.');let p
   if(view){auto.az=view[0];auto.elevation.v=view[1];}
   prev=performance.now();wake();
  };
- function zoom(v){$('zoom').value=clamp(v,.65,4);$('zoomValue').value=(+$('zoom').value).toFixed(2)+'×';wake();}
+ function zoom(v){poke();$('zoom').value=clamp(v,.65,4);$('zoomValue').value=(+$('zoom').value).toFixed(2)+'×';wake();}
  $('zoom').oninput=()=>zoom(+$('zoom').value);
  $('timeScale').oninput=()=>{$('timeValue').value=(+$('timeScale').value).toFixed(2)+'×';};
  $('intensity').oninput=()=>{$('intensityValue').value=intensity().toFixed(2)+'×';wake();};
@@ -459,22 +491,24 @@ function start(){if(!gl)throw Error('WebGL 2 unavailable on this device.');let p
  // either decays back or tips a site into its other state, where it stays.
  let meta=Array.from({length:8},()=>({kickT:-1,before:0,trace:false,flash:0})),flips=0,perturbations=0;
  function resetHud(){meta=Array.from({length:8},()=>({kickT:-1,before:0,trace:false,flash:0}));flips=0;perturbations=0;}
- function recordKick(weights){const now=performance.now();perturbations++;
+ function recordKick(weights,big){const now=performance.now();perturbations++;coach(big?'bigtap':'tap');music.tap(weights,big);
   for(let i=0;i<8;i++)if(weights[i]>.3){const m=meta[i];if(m.kickT<0)m.before=Math.sign(sites[i].v)||1;m.kickT=now;m.flash=1;m.trace=false;}}
  function perturb(x,y,strength=1){
   if(mode!=='running'||interactive())return;
-  const weights=gesturePoint(x,y);recordKick(weights);
+  const weights=gesturePoint(x,y);recordKick(weights,strength>1);
   sites.forEach((s,i)=>{s.v=clamp(s.v-Math.sign(s.v||1)*1.1*strength*weights[i],-1,1);});
   for(let i=3;i<6;i++)channels[i].v=clamp(channels[i].v+rand()*.9*strength,-1,1);
   pulse=Math.min(1,pulse+.85*strength);pulsePos=weights.p;wake();
  }
  function turnFree(dx,dy){
+  coach('drag');
   auto.az=(auto.az+dx+2*Math.PI)%(2*Math.PI);
   auto.elevation.v=clamp(auto.elevation.v+dy,-1.20,1.20);auto.elevation.target=auto.elevation.v;
   wake();
  }
  function rotate(dx,dy){
   if(!manualCamera())return;
+  coach('drag');
   auto.az=(auto.az+dx)%(2*Math.PI);
   auto.elevation.v=clamp(auto.elevation.v+dy,-1.20,1.20);
   wake();
@@ -500,9 +534,18 @@ function start(){if(!gl)throw Error('WebGL 2 unavailable on this device.');let p
   dockToggle.textContent=collapsed?'⌃':'⌄';
  }
  dockToggle.onclick=()=>setDockCollapsed(!stage.classList.contains('dock-collapsed'));
+ // Auto quality adapts: if frames slow down, render fewer pixels; if there is headroom, render more.
+ let dynScale=coarse?.75:1,frameEMA=42,lastDraw=0,lastAdapt=0;
+ function adapt(now){
+  if(lastDraw){const ft=now-lastDraw;if(ft<400)frameEMA=frameEMA*.9+ft*.1;}lastDraw=now;
+  if($('quality').value!=='auto'||now-lastAdapt<1500)return;lastAdapt=now;
+  const before=dynScale;
+  if(frameEMA>62)dynScale=Math.max(.45,dynScale*.85);else if(frameEMA<47)dynScale=Math.min(1,dynScale*1.06);
+  if(dynScale!==before)resizeView();
+ }
  function resizeView(){
   const rect=stage.getBoundingClientRect(),w=Math.max(1,rect.width),h=Math.max(1,rect.height);
-  const setting=$('quality').value,budget=setting==='auto'?(coarse||Math.min(w,h)<480?640:800):+setting;
+  const setting=$('quality').value,budget=setting==='auto'?(coarse||Math.min(w,h)<480?640:800)*dynScale:+setting;
   const factor=Math.min(Math.max(1,window.devicePixelRatio||1),budget/Math.sqrt(w*h),1920/Math.max(w,h));
   const width=Math.max(2,Math.round(w*factor)),height=Math.max(2,Math.round(h*factor));
   if(canvas.width!==width||canvas.height!==height){canvas.width=width;canvas.height=height;}
@@ -544,7 +587,7 @@ function start(){if(!gl)throw Error('WebGL 2 unavailable on this device.');let p
   dragging=false;
   if(pointers.delete(e.pointerId)&&interactive())wake();
  });
- canvas.addEventListener('wheel',e=>{if(!e.ctrlKey)return;e.preventDefault();zoom(+$('zoom').value*Math.exp(-e.deltaY*.005));},{passive:false});
+ canvas.addEventListener('wheel',e=>{e.preventDefault();coach('zoom');zoom(+$('zoom').value*Math.exp(-e.deltaY*.005));},{passive:false});
  canvas.addEventListener('keydown',e=>{
   const key=e.key;
   if((key===' '||key==='Enter')&&!interactive()){e.preventDefault();const b=canvas.getBoundingClientRect();perturb(b.left+b.width/2,b.top+b.height/2);return;}
@@ -559,6 +602,7 @@ function start(){if(!gl)throw Error('WebGL 2 unavailable on this device.');let p
   if(e.key==='?'){e.preventDefault();$('help').click();return;}
   hideIntro();
   if(e.key.toLowerCase()==='h'){e.preventDefault();setHud(hud.hidden);return;}
+  if(e.key.toLowerCase()==='m'){e.preventDefault();soundBtn.click();return;}
   if(e.key.toLowerCase()==='c'){e.preventDefault();panel.hidden?openPanel():closePanel();}
   else if(e.key.toLowerCase()==='f'){e.preventDefault();$('full').click();}
  });
@@ -572,7 +616,7 @@ function start(){if(!gl)throw Error('WebGL 2 unavailable on this device.');let p
  function drawHud(now){
   if(!sites||!meta)return;
   for(let i=0;i<8;i++){const m=meta[i];m.flash*=.86;
-   if(m.kickT>0&&now-m.kickT>6000){const flipped=Math.sign(sites[i].v)!==m.before;m.trace=flipped;if(flipped)flips++;m.kickT=-1;}}
+   if(m.kickT>0&&now-m.kickT>6000){const flipped=Math.sign(sites[i].v)!==m.before;m.trace=flipped;if(flipped){flips++;music.flip();}m.kickT=-1;}}
   if(hud.hidden)return;lastHud=now;
   const az=auto.az,el=auto.elevation.v,e=[Math.sin(az)*Math.cos(el),Math.sin(el),Math.cos(az)*Math.cos(el)],rd=e.map(v=>-v);
   let rt=[-rd[2],0,rd[0]];const L=Math.hypot(...rt)||1;rt=rt.map(v=>v/L);
@@ -590,6 +634,76 @@ function start(){if(!gl)throw Error('WebGL 2 unavailable on this device.');let p
   hudText.textContent=`Taps ${perturbations} · Sites flipped ${flips}${pending?' · settling…':''}`;
  }
  setInterval(()=>drawHud(performance.now()),110);
+ // ---------- Walk-up coaching: big, friendly, one step at a time ----------
+ const touchy=coarse,coachEl=$('coach'),coachText=$('coachText'),coachIcon=$('coachIcon'),cheer=$('cheer');
+ const icons={tap:'<circle cx="18" cy="18" r="3"/><circle cx="18" cy="18" r="9" opacity=".6"/><circle cx="18" cy="18" r="15" opacity=".3"/>',
+  drag:'<path d="M5 18h26M10 13l-5 5 5 5M26 13l5 5-5 5"/>',hold:'<circle cx="18" cy="18" r="6"/><path d="M18 4v4M18 28v4M4 18h4M28 18h4M8 8l3 3M25 25l3 3M28 8l-3 3M8 28l3-3"/>',
+  zoom:'<circle cx="15" cy="15" r="9"/><path d="M22 22l9 9M11 15h8M15 11v8"/>'};
+ const steps=[
+  {need:'tap',icon:'tap',ring:true,text:touchy?'Touch the crystal':'Click the crystal'},
+  {need:'drag',icon:'drag',ring:false,text:'Drag to turn it'},
+  {need:'bigtap',icon:'hold',ring:true,text:(touchy?'Press and hold':'Click and hold')+' for a deeper change'},
+  {need:'zoom',icon:'zoom',ring:false,text:touchy?'Pinch to look closer':'Scroll to look closer'}];
+ let step=-1,idleTimer=0,cheerTimer=0,coachDone=false;
+ function showStep(i){step=i;const st=steps[i];coachIcon.innerHTML=icons[st.icon];coachText.textContent=st.text;coachEl.classList.toggle('noring',!st.ring);coachEl.classList.remove('gone');}
+ function hideCoach(){coachEl.classList.add('gone');}
+ function say(t){cheer.textContent=t;cheer.classList.add('show');clearTimeout(cheerTimer);cheerTimer=setTimeout(()=>cheer.classList.remove('show'),1400);}
+ function startCoach(){coachDone=false;showStep(0);}
+ function poke(){clearTimeout(idleTimer);idleTimer=setTimeout(()=>{if(panel.hidden)showStep(0),coachDone=true;},25000);}
+ function coach(kind){
+  poke();
+  if(step<0||coachEl.classList.contains('gone'))return;
+  const st=steps[step];
+  if(kind==='bigtap'&&st.need==='tap')kind='tap';
+  if(kind!==st.need)return;
+  if(coachDone||step===steps.length-1){hideCoach();coachDone=true;return;}
+  hideCoach();setTimeout(()=>showStep(step+1),1100);
+ }
+ // ---------- Generative music: an ambient pad, bells that answer your touches ----------
+ const music=(()=>{
+  let ctx=null,master,filt,rev,pad=[],enabled=true,chordAt=0,chordIx=0,sparkAt=0;
+  try{enabled=localStorage.getItem('gor-rc-music')!=='off'}catch(e){}
+  const scale=[0,2,4,7,9,12,14,16,19,21,24,26];
+  const roots=[50,53,48,55];
+  const chords=[[0,7,14,16],[5,12,16,21],[-3,4,9,16],[2,9,14,19]];
+  const mtof=m=>440*Math.pow(2,(m-69)/12);
+  function impulse(){const n=Math.floor(ctx.sampleRate*2.2),b=ctx.createBuffer(2,n,ctx.sampleRate);for(let c=0;c<2;c++){const d=b.getChannelData(c);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/n,2.8);}return b;}
+  function build(){
+   const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return false;
+   ctx=new AC();master=ctx.createGain();master.gain.value=0;master.connect(ctx.destination);
+   rev=ctx.createConvolver();rev.buffer=impulse();const wet=ctx.createGain();wet.gain.value=.6;rev.connect(wet);wet.connect(master);
+   filt=ctx.createBiquadFilter();filt.type='lowpass';filt.frequency.value=700;filt.Q.value=.6;filt.connect(master);filt.connect(rev);
+   for(let i=0;i<4;i++){const o=ctx.createOscillator(),g=ctx.createGain(),l=ctx.createOscillator(),lg=ctx.createGain();
+    o.type=i%2?'triangle':'sine';o.detune.value=(i-1.5)*7;g.gain.value=.045;l.frequency.value=.07+i*.031;lg.gain.value=.02;
+    l.connect(lg);lg.connect(g.gain);o.connect(g);g.connect(filt);o.start();l.start();pad.push(o);}
+   setChord(true);return true;
+  }
+  function root(){return roots[Math.max(0,Math.min(3,Math.round(currentPalette())))]||50;}
+  function setChord(now){const t=ctx.currentTime,c=chords[chordIx%chords.length],r=root();
+   pad.forEach((o,i)=>o.frequency.setTargetAtTime(mtof(r+c[i]-12),t,now?.01:2.2));}
+  function bell(m,vel,dur=2.8,when=0){if(!ctx||!enabled)return;const t=ctx.currentTime+when,g=ctx.createGain();
+   g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vel,t+.008);g.gain.exponentialRampToValueAtTime(.0001,t+dur);g.connect(master);g.connect(rev);
+   for(const [mul,amp] of [[1,1],[2.01,.35],[3.98,.12]]){const o=ctx.createOscillator(),og=ctx.createGain();o.type='sine';o.frequency.value=mtof(m)*mul;og.gain.value=amp;o.connect(og);og.connect(g);o.start(t);o.stop(t+dur+.05);}}
+  function swell(m,vel){if(!ctx||!enabled)return;const t=ctx.currentTime,g=ctx.createGain(),o=ctx.createOscillator();o.type='triangle';o.frequency.value=mtof(m);
+   g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vel,t+.6);g.gain.exponentialRampToValueAtTime(.0001,t+4.5);o.connect(g);g.connect(filt);o.start(t);o.stop(t+4.6);}
+  function fade(){if(!ctx)return;const t=ctx.currentTime;master.gain.cancelScheduledValues(t);master.gain.setTargetAtTime(enabled?.55:0,t,enabled?.8:.15);}
+  function start(){if(!enabled)return;try{if(!ctx&&!build())return;if(ctx.state!=='running')ctx.resume().catch(()=>{});fade();}catch(e){}}
+  function tick(){if(!ctx||!enabled||ctx.state!=='running')return;const now=ctx.currentTime,speed=clamp(+$('timeScale').value,.05,3);
+   if(now>chordAt){chordIx=(chordIx+1+(Math.random()<.3?1:0))%chords.length;setChord(false);chordAt=now+9/Math.max(.3,speed);}
+   filt.frequency.setTargetAtTime(600+2200*pulse+900*mutationPulse,now,.3);
+   if(mode==='running'&&now>sparkAt){const r=root();bell(r+24+scale[Math.floor(Math.random()*8)],.05+.05*mutationPulse,3.5);sparkAt=now+(2.5+Math.random()*5)/Math.max(.3,speed)/(1+2*mutationPulse);}}
+  setInterval(tick,200);
+  return {start,enabled:()=>enabled,
+   toggle(){enabled=!enabled;try{localStorage.setItem('gor-rc-music',enabled?'on':'off')}catch(e){};if(enabled)start();else fade();return enabled;},
+   tap(weights,big){start();if(!ctx)return;const r=root(),y=weights&&weights.p?clamp((weights.p[1]+1.6)/3.2,0,1):.5,k=Math.floor(y*(scale.length-1));
+    bell(r+12+scale[k],big?.28:.2,big?4:2.8);if(big){bell(r+12+scale[Math.min(scale.length-1,k+2)],.14,4,.12);swell(r-12,.22);}},
+   flip(){if(!ctx)return;const r=root();bell(r+31,.09,4.5);bell(r+36,.06,4.5,.18);}};
+ })();
+ function currentPalette(){const c=colors();return c[2]>.5?c[1]:c[0];}
+ const soundBtn=$('sound');
+ function syncSound(){const on=music.enabled();soundBtn.classList.toggle('off',!on);soundBtn.setAttribute('aria-pressed',on?'true':'false');soundBtn.setAttribute('aria-label',on?'Turn music off':'Turn music on');}
+ soundBtn.onclick=()=>{music.toggle();syncSound();};syncSound();
+ for(const ev of ['pointerdown','pointerup','keydown'])window.addEventListener(ev,()=>music.start(),{passive:true});
  const fullscreenElement=()=>document.fullscreenElement||document.webkitFullscreenElement;
  function fullscreenChanged(){const active=!!fullscreenElement();$('full').setAttribute('aria-label',active?'Exit fullscreen':'Enter fullscreen');$('full').title=active?'Exit fullscreen':'Fullscreen';$('full').textContent=active?'Exit fullscreen':'Fullscreen';resizeView();}
  $('full').onclick=async()=>{
@@ -602,8 +716,7 @@ function start(){if(!gl)throw Error('WebGL 2 unavailable on this device.');let p
  document.addEventListener('fullscreenchange',fullscreenChanged);
  document.addEventListener('webkitfullscreenchange',fullscreenChanged);
  seed();resizeView();setMode('running');
- let seen=false;try{seen=localStorage.getItem('gor-rc-intro')==='1'}catch(e){}
- if(!seen)showIntro();
+ startCoach();
  canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();notify('Graphics context lost. Reload at lower detail.');});
 }
 try{start()}catch(e){status.textContent=e.message;$('toast').textContent=e.message;$('toast').hidden=false;console.error(e);}

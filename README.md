@@ -19,6 +19,8 @@ Open `index.html` in a WebGL 2-capable browser. The sculpture begins evolving au
 - Press ? for a short guide, H for the instrument panel: the eight growth sites, their states, and which taps flipped a site for good.
 - Pinch, use the zoom slider, or press + / − to change scale.
 - Choose Interactive in the controls to sculpt from stillness: tap, hold, drag and swipe.
+- Music starts with your first touch: an ambient pad, with bells that answer each tap. The speaker button or M turns it off.
+- First-time visitors get quiet step-by-step prompts; they return after 25 seconds of no interaction.
 - Press C to toggle controls or F for fullscreen. Adjust resolution if your device struggles to render smoothly.
 
 ## Technology
@@ -26,12 +28,19 @@ Open `index.html` in a WebGL 2-capable browser. The sculpture begins evolving au
 - A single self-contained HTML file
 - WebGL 2 and GLSL
 - Ray-marched, spatially modulated cubic Julia field, with orbit-trap colouring, soft shadows and a glow aura
+- Nebula clouds, light rays, parallax starfield and drifting motes, drawn only where the crystal isn't
+- Adaptive resolution: on Auto, the pixel count follows the device's frame rate
+- Generative Web Audio music; no audio files
 - Continuous stochastic geometric drift and coupled local evolution
 - Independent color transitions and autonomous camera movement
 - Responsive viewport, touch gestures and device-aware rendering resolution
 - No external libraries, assets, servers or API keys required
 
 ## Version
+
+**v2.1 — Space and sound**
+
+Background nebula, light rays and parallax stars; generative music that answers touch; quiet walk-up prompts; adaptive resolution; half-speed start.
 
 **v2.0 — Touch**
 
