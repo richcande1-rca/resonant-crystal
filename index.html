@@ -49,20 +49,20 @@ small{color:var(--muted);font-size:11px}#status{color:var(--muted);font-size:12p
 @media(prefers-reduced-motion:reduce){#coach .ring,#coach .bubble{animation:none}#coach .ring.two{display:none}}
 @media(max-width:480px){#panel{left:max(10px,env(safe-area-inset-left));right:max(10px,env(safe-area-inset-right));width:auto;padding:12px}label{grid-template-columns:minmax(85px,1fr) minmax(90px,1.15fr) auto}}
 </style>
-<main id="stage" class="dock-collapsed"><canvas id="view" tabindex="0" aria-label="Resonant Crystal; drag to turn, tap or Space to perturb, pinch or plus and minus to zoom, ? for help, H for the instrument panel, C for controls" width="640" height="640"></canvas>
+<main id="stage" class="dock-collapsed"><canvas id="view" tabindex="0" aria-label="Resonant Crystal; drag to reshape, tap or Space to perturb, pinch or plus and minus to zoom, ? for help, H for the instrument panel, C for controls" width="640" height="640"></canvas>
 <div id="toolbar"><button id="sound" class="iconbtn" aria-label="Turn music off" aria-pressed="true" title="Music (M)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path class="wave" d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"/><path class="x" d="M16 9l5 6M21 9l-5 6"/></svg></button><button id="help" class="iconbtn" aria-label="How to use" title="How to use (?)">?</button><button id="hudBtn" class="iconbtn" aria-label="Show instrument panel" aria-pressed="false" title="Instrument panel (H)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z M12 12l8-4.5 M12 12v9 M12 12L4 7.5"/></svg></button><button id="settings" class="iconbtn" aria-label="Show controls" aria-controls="panel" aria-expanded="false" title="Controls (C)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/><circle cx="8" cy="6" r="2" fill="#182131"/><circle cx="16" cy="12" r="2" fill="#182131"/><circle cx="10" cy="18" r="2" fill="#182131"/></svg></button></div>
 <div id="zoomDock" role="group" aria-label="Playback and zoom controls"><div class="playback"><div id="playbackControls" hidden role="group" aria-label="Playback controls"><button id="start">Start</button><button id="stop" disabled>Stop</button><button id="pause" disabled>Pause</button></div><button id="dockToggle" aria-label="Expand bottom controls" aria-expanded="false" aria-controls="playbackControls zoomControls speedControls" title="Expand bottom controls">⌃</button></div><div id="zoomControls" hidden class="zoomrow" role="group" aria-label="Zoom controls"><button id="zoomOut" aria-label="Zoom out">−</button><label>Zoom <input id="zoom" type="range" min="0.65" max="16" step="0.05" value="1"><output id="zoomValue">1.00×</output></label><button id="zoomIn" aria-label="Zoom in">+</button></div><div id="speedControls" hidden class="speedrow"><label>Speed <input id="timeScale" type="range" min="0.05" max="3" step="0.05" value="0.5"><output id="timeValue" for="timeScale">0.50×</output></label></div></div>
 <div id="toast" role="status" hidden></div>
 <div id="coach" class="gone" aria-live="polite"><div class="ring"></div><div class="ring two"></div><div class="bubble"><svg id="coachIcon" viewBox="0 0 36 36" aria-hidden="true"></svg><span id="coachText"></span></div></div>
 <div id="cheer" aria-hidden="true"></div>
 <div id="intro" hidden><div class="card" role="note" aria-label="How to use">
-<div class="row"><svg viewBox="0 0 36 36" aria-hidden="true"><path d="M6 18h24M10 14l-4 4 4 4M26 14l4 4-4 4"/></svg><div><b>Drag</b> to turn the crystal</div></div>
-<div class="row"><svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="3"/><circle cx="18" cy="18" r="8" opacity=".6"/><circle cx="18" cy="18" r="13" opacity=".3"/></svg><div><b>Tap</b> to perturb it. Hold for a stronger push</div></div>
+<div class="row"><svg viewBox="0 0 36 36" aria-hidden="true"><path d="M6 18h24M10 14l-4 4 4 4M26 14l4 4-4 4"/></svg><div><b>Click and drag</b> to reshape the crystal</div></div>
+<div class="row"><svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="3"/><circle cx="18" cy="18" r="8" opacity=".6"/><circle cx="18" cy="18" r="13" opacity=".3"/></svg><div><b>Tap</b> for a quick perturbation</div></div>
 <div class="row"><svg viewBox="0 0 36 36" aria-hidden="true"><path d="M14 22l-7 7M7 23v6h6M22 14l7-7M29 13V7h-6"/></svg><div><b>Pinch</b> or <b>+/−</b> to zoom</div></div>
 <small>Some perturbations fade. Some leave a lasting change. The cube button shows which. For hands-on sculpting, choose Interactive in the controls.</small>
 </div></div>
 <div id="hud" hidden aria-live="off"><svg id="cube" viewBox="-60 -55 120 110" aria-hidden="true"></svg><div id="hudText"></div><small>Corners are the eight growth sites: warm and cool are their two states. A white ring marks a site a tap flipped for good.</small></div>
-<section id="panel" aria-label="Artwork controls" hidden><div class="heading"><div><div class="version">Geometry of Repetition · v2.6</div><h1>Resonant Crystal</h1></div><button id="dismiss" aria-label="Close controls">×</button></div><nav><button id="reset">Reset crystal</button><button id="full" aria-label="Enter fullscreen" title="Fullscreen">Fullscreen</button></nav><fieldset><legend>Display</legend><label>Resolution <select id="quality"><option value="auto" selected>Auto · device</option><option value="256">Low · 256</option><option value="360">Economy · 360</option><option value="540">Sharp · 540</option><option value="640">Studio · 640</option><option value="720">HD · 720</option><option value="960">Ultra · 960</option></select></label><label>Detail <select id="detail"><option value="auto" selected>Auto · adapts</option><option value="0">Light · fastest</option><option value="1">Balanced</option><option value="2">Full · sharpest shading</option></select></label></fieldset><fieldset><legend>Artistic controls</legend><label>Experience <select id="experience"><option value="auto" selected>Autonomous</option><option value="touch">Interactive · stasis</option></select></label><label>Camera <select id="cameraMode"><option value="auto" selected>Autonomous</option><option value="manual">Manual · drag to rotate</option></select></label><label>View <select id="viewMode"><option value="orbit" selected>Orbit · magnify</option><option value="fly">Fly-through · travel inside</option></select></label><label>Color family <select id="palette"><option value="auto" selected>Autonomous gradients</option><option value="0">Spectrum</option><option value="1">Ocean / aurora</option><option value="2">Ember / gold</option><option value="3">Amethyst / ice</option></select></label><label>Structural intensity <input id="intensity" type="range" min="0.1" max="1.5" step="0.05" value="1"><output id="intensityValue" for="intensity">1.00×</output></label><label>Mutation frequency <input id="mutationFrequency" type="range" min="0" max="3" step="0.1" value="1"><output id="mutationValue" for="mutationFrequency">1.0×</output></label></fieldset><div id="status" role="status"></div><small>Autonomous mode: drag to turn the crystal (the camera resumes its own drift when you let go); tap to perturb it, hold longer for a stronger push, Space for the centre. ? shows help; H shows the instrument panel of the eight growth sites; M or the speaker turns the music on or off. Interactive mode starts from stillness: tap to deform nearby regions, press and hold to continuously sculpt, drag to move the disturbance, swipe to impart momentum, and pinch to zoom. Release to let the motion settle. Motion settles into a new shape. Autonomous mode is unchanged. In interactive mode, camera drag becomes sculpting; manual camera arrow keys still work. The bottom dock starts collapsed. Expand it using the arrow to access Start, Stop, Pause, Zoom and Speed. Use the zoom slider, pinch or +/− to zoom (up to 16×). Select Fly-through under View to move the camera into the crystal with the same controls; zoom back out to return. Orbit remains the default. In Fly-through, sculpting is aimed approximately ahead of the camera; use the settings icon to open or close controls. C toggles controls, F toggles fullscreen. Speed (time dilation) scales all autonomous motion together. Manual camera: drag or use arrow keys to rotate; pinch still zooms. A chosen color family retains its internal color cycling. Structural intensity scales deformation, not speed. Mutation frequency controls spontaneous bursts of geometric evolution; zero disables bursts. Reset crystal generates a fresh sculpture without changing your settings or running state. Auto resolution uses a smaller pixel budget on phones.</small></section></main>
+<section id="panel" aria-label="Artwork controls" hidden><div class="heading"><div><div class="version">Geometry of Repetition · v2.7</div><h1>Resonant Crystal</h1></div><button id="dismiss" aria-label="Close controls">×</button></div><nav><button id="reset">Reset crystal</button><button id="full" aria-label="Enter fullscreen" title="Fullscreen">Fullscreen</button></nav><fieldset><legend>Display</legend><label>Resolution <select id="quality"><option value="auto" selected>Auto · device</option><option value="256">Low · 256</option><option value="360">Economy · 360</option><option value="540">Sharp · 540</option><option value="640">Studio · 640</option><option value="720">HD · 720</option><option value="960">Ultra · 960</option></select></label><label>Detail <select id="detail"><option value="auto" selected>Auto · adapts</option><option value="0">Light · fastest</option><option value="1">Balanced</option><option value="2">Full · sharpest shading</option></select></label></fieldset><fieldset><legend>Artistic controls</legend><label>Experience <select id="experience"><option value="auto" selected>Autonomous</option><option value="touch">Interactive · stasis</option></select></label><label>Camera <select id="cameraMode"><option value="auto" selected>Autonomous</option><option value="manual">Manual · drag to rotate</option></select></label><label>View <select id="viewMode"><option value="orbit" selected>Orbit · magnify</option><option value="fly">Fly-through · travel inside</option></select></label><label>Color family <select id="palette"><option value="auto" selected>Autonomous gradients</option><option value="0">Spectrum</option><option value="1">Ocean / aurora</option><option value="2">Ember / gold</option><option value="3">Amethyst / ice</option></select></label><label>Structural intensity <input id="intensity" type="range" min="0.1" max="1.5" step="0.05" value="1"><output id="intensityValue" for="intensity">1.00×</output></label><label>Mutation frequency <input id="mutationFrequency" type="range" min="0" max="3" step="0.1" value="1"><output id="mutationValue" for="mutationFrequency">1.0×</output></label></fieldset><div id="status" role="status"></div><small>Click or tap for a quick perturbation. Drag across the crystal for about two seconds to reshape it substantially; release to let the motion settle. Sculpting works in both Autonomous and Interactive modes when Camera is Autonomous. In Interactive mode, evolution settles after release; in Autonomous mode, it continues. Space perturbs the centre. ? shows help; H shows the instrument panel of the eight growth sites; M or the speaker turns the music on or off. The bottom dock starts collapsed. Expand it using the arrow to access Start, Stop, Pause, Zoom and Speed. Use the zoom slider, pinch or +/− to zoom (up to 16×). Select Fly-through under View to move the camera into the crystal with the same controls; zoom back out to return. Orbit remains the default. In Fly-through, sculpting is aimed approximately ahead of the camera; use the settings icon to open or close controls. C toggles controls, F toggles fullscreen. Speed (time dilation) scales all autonomous motion together. Manual camera: drag or use arrow keys to rotate; pinch still zooms. A chosen color family retains its internal color cycling. Structural intensity scales deformation, not speed. Mutation frequency controls spontaneous bursts of geometric evolution; zero disables bursts. Reset crystal generates a fresh sculpture without changing your settings or running state. Auto resolution uses a smaller pixel budget on phones.</small></section></main>
 <script>
 'use strict';
 const $=id=>document.getElementById(id),canvas=$('view'),status=$('status');
@@ -293,12 +293,11 @@ function start(){if(!gl)throw Error('WebGL 2 unavailable on this device.');let p
  const impulseGroups=[impulseSites,impulseChannels,impulseGlobal];
  function clearGesture(){for(const group of impulseGroups)group.fill(0);}
  function gestureActive(){return impulseGroups.some(group=>group.some(v=>Math.abs(v)>0));}
- // A held pointer supplies a sustained local force after a short tap-discrimination delay.
- const holdDelay=160;
- function heldPointer(){
-  if(!interactive()||mode!=='running'||pointers.size!==1)return null;
+ // A drag applies sustained force only after actual movement, in either experience.
+ function sculptPointer(){
+  if(mode!=='running'||manualCamera()||pointers.size!==1)return null;
   const point=pointers.values().next().value;
-  return point.holdEligible&&!point.pinched?point:null;
+  return point.sculpting&&!point.pinched&&!point.cancelled?point:null;
  }
  // A touch strikes the whole structure: the seven global form parameters (the fractal's
  // constant, its warp and twist) get a velocity that decays in about a second, so the form
@@ -364,26 +363,22 @@ function start(){if(!gl)throw Error('WebGL 2 unavailable on this device.');let p
    if(x<0||x>1){x=clamp(x,0,1);kickV[i]=0;}else kickV[i]*=decay;
    c.x=x;if(Math.abs(kickV[i])<.002)kickV[i]=0;}
  }
- function interactiveActive(){return gestureActive()||!!heldPointer()||kickActive()||shock.amp>.02||!!beat.period;}
- function cancelHolds(){for(const point of pointers.values())point.holdEligible=false;}
- function advanceHeldGesture(dt,now,previous){
-  const point=heldPointer();
-  if(!point||now<point.downAt+holdDelay){advanceGesture(dt);return;}
-  const fraction=now>previous?clamp((now-Math.max(previous,point.downAt+holdDelay))/(now-previous),0,1):0;
-  const heldDt=dt*fraction;
-  advanceGesture(dt-heldDt);
-  if(heldDt<=0)return;
-  point.held=true;
+ function interactiveActive(){return gestureActive()||!!sculptPointer()||kickActive()||shock.amp>.02||!!beat.period;}
+ function cancelHolds(){for(const point of pointers.values()){point.sculpting=false;point.cancelled=true;}dragging=false;}
+ function advanceSculpt(dt){
+  const point=sculptPointer();
+  if(!point){advanceGesture(dt);return;}
   const weights=gesturePoint(point.x,point.y),dominant=weights.indexOf(1);
-  if(!point.recorded){recordKick(weights,true);point.recorded=true;strike(weights,point.x,point.y,true);}
-  pulse=Math.max(pulse,.6);pulsePos=weights.p;
-  if(!point.holdSign)point.holdSign=sites[dominant].v>.45?-1:1;
-  // Reverse the applied force near the soft limits rather than saturating forever.
-  const n=Math.min(600,Math.max(1,Math.ceil(heldDt/.05))),step=heldDt/n;
+  pulse=Math.max(pulse,.65);pulsePos=weights.p;
+  if(!point.holdSign)point.holdSign=sites[dominant].v>.2?-1:1;
+  // Wall-clock force: the speed slider does not slow the user's drag.
+  const n=Math.max(1,Math.ceil(dt/.04)),step=dt/n;
   for(let j=0;j<n;j++){
-   if(sites[dominant].v>=.82)point.holdSign=-1;
-   else if(sites[dominant].v<=-.82)point.holdSign=1;
-   for(let i=0;i<8;i++)addImpulse(impulseSites,i,point.holdSign*2.8*weights[i]*step,2.8);
+   if(sites[dominant].v>=.85)point.holdSign=-1;
+   else if(sites[dominant].v<=-.85)point.holdSign=1;
+   for(let i=0;i<8;i++)addImpulse(impulseSites,i,point.holdSign*4.2*weights[i]*step,3.2);
+   addImpulse(impulseGlobal,0,point.holdSign*.48*step,.85);
+   addImpulse(impulseGlobal,6,point.holdSign*.62*step,.85);
    advanceGesture(step);
   }
  }
@@ -405,7 +400,7 @@ function start(){if(!gl)throw Error('WebGL 2 unavailable on this device.');let p
   out.p=p;return out;
  }
  function excite(x,y,dx=0,dy=0,tap=false){
-  if(!interactive()||mode!=='running')return;
+  if(mode!=='running')return;
   const size=Math.max(1,Math.min(canvas.getBoundingClientRect().width,canvas.getBoundingClientRect().height));
   const sx=dx/size,sy=-dy/size,d=Math.hypot(sx,sy);
   if(!tap&&d===0)return;
@@ -560,9 +555,8 @@ function start(){if(!gl)throw Error('WebGL 2 unavailable on this device.');let p
   }
   if(mode==='running'){bgTime+=Math.min(realDt,.25)*clamp(+$('timeScale').value,.05,3);dirty=true;}
   if(pulse>0){pulse*=Math.exp(-realDt/1.4);if(pulse<.004)pulse=0;dirty=true;}
-  if(mode==='running'&&interactive()){
-   if(active)advanceHeldGesture(dt,now,previous);
-  }else if(mode==='running'){
+  if(mode==='running')advanceSculpt(Math.min(realDt,.25));
+  if(mode==='running'&&!interactive()){
    evolveAuto(dt);
    advanceMutation(dt);
    const surge=1+1.5*energy,localStep=dt*auto.localRate.v*surge,globalStep=dt*auto.globalRate.v*surge;clock+=localStep;globalClock+=globalStep;
@@ -581,7 +575,7 @@ function start(){if(!gl)throw Error('WebGL 2 unavailable on this device.');let p
    const lod=renderLOD();gl.uniform1f(u.pulse,pulse);gl.uniform1i(u.detail,detailLevel());gl.uniform1f(u.dentAmp,dentAmp*(1+.5*energy));gl.uniform1f(u.energy,energy);gl.uniform4fv(u.hard0,hard.slice(0,4));gl.uniform4fv(u.hard1,hard.slice(4));gl.uniform2fv(u.shockUV,shock.uv);gl.uniform1f(u.shockAge,shock.age);gl.uniform1f(u.shockAmp,shock.amp);gl.uniform4fv(u.marks,markBuf);gl.uniform1fv(u.markHue,markHueBuf);gl.uniform1f(u.time,bgTime);gl.uniform3fv(u.pulsePos,pulsePos);gl.uniform1i(u.lodIterations,lod.iterations);gl.uniform1i(u.lodSteps,lod.steps);gl.uniform1f(u.lodNormal,lod.normal);
    gl.drawArrays(gl.TRIANGLES,0,3);dirty=false;
    if(active)adapt(now);else lastDraw=0;
-   status.textContent=(mode==='running'&&interactive()?((gestureActive()||heldPointer()?.held)?'Sculpting':'Stasis'):mode[0].toUpperCase()+mode.slice(1))+' · Global '+globalClock.toFixed(1)+' s · Local '+clock.toFixed(1)+' s · '+canvas.width+'×'+canvas.height+' · '+lod.name;
+   status.textContent=(mode==='running'&&interactive()?((gestureActive()||sculptPointer())?'Sculpting':'Stasis'):mode[0].toUpperCase()+mode.slice(1))+' · Global '+globalClock.toFixed(1)+' s · Local '+clock.toFixed(1)+' s · '+canvas.width+'×'+canvas.height+' · '+lod.name;
   }
   if(mode==='running'&&(!interactive()||interactiveActive()))raf=requestAnimationFrame(tick);
   else if(pulse>0)raf=requestAnimationFrame(tick);
@@ -602,7 +596,7 @@ function start(){if(!gl)throw Error('WebGL 2 unavailable on this device.');let p
  $('intensity').oninput=()=>{$('intensityValue').value=intensity().toFixed(2)+'×';wake();};
  $('mutationFrequency').oninput=()=>{const frequency=mutationFrequency();$('mutationValue').value=frequency===0?'Off':frequency.toFixed(1)+'×';if(frequency===0)resetMutation();};
  $('experience').onchange=()=>{cancelHolds();clearGesture();prev=performance.now();wake();};
- $('cameraMode').onchange=wake;
+ $('cameraMode').onchange=()=>{cancelHolds();wake();};
  $('viewMode').onchange=()=>{frameEMA=42;lastDraw=0;wake();};
  $('palette').onchange=wake;
  // Autonomous-mode perturbation. Sites are bistable (self-gain above 1), so a kick
@@ -686,36 +680,43 @@ function start(){if(!gl)throw Error('WebGL 2 unavailable on this device.');let p
   hideIntro();
   if(e.button!==0||pointers.size>=2)return;
   canvas.focus({preventScroll:true});
-  pointers.set(e.pointerId,{x:e.clientX,y:e.clientY,moved:0,pinched:false,downAt:performance.now(),holdEligible:interactive()&&mode==='running',held:false,holdSign:0});
-  if(pointers.size===2)for(const p of pointers.values())p.pinched=true;
+  pointers.set(e.pointerId,{x:e.clientX,y:e.clientY,moved:0,pinched:false,sculpting:false,cancelled:false,holdSign:0});
+  if(pointers.size===2){for(const p of pointers.values()){p.pinched=true;p.sculpting=false;}dragging=false;}
   canvas.setPointerCapture(e.pointerId);
-  if(heldPointer()){if(!gestureActive())prev=performance.now();wake();}
  });
  canvas.addEventListener('pointermove',e=>{
   const point=pointers.get(e.pointerId);if(!point)return;
   const before=separation(),dx=e.clientX-point.x,dy=e.clientY-point.y;
   point.x=e.clientX;point.y=e.clientY;point.moved+=Math.hypot(dx,dy);
-  if(pointers.size===2){const after=separation();if(before>2&&after>2)zoom(+$('zoom').value*after/before);}
-  else if(interactive()){if(!point.pinched&&point.moved>3)excite(point.x,point.y,dx,dy);}
-  else if(manualCamera())rotate(dx*.00785,dy*.00785);
-  else if(!point.pinched&&point.moved>7){dragging=true;turnFree(dx*.00785,dy*.00785);}
+  if(pointers.size===2){const after=separation();if(before>2&&after>2)zoom(+$('zoom').value*after/before);return;}
+  if(point.pinched||point.cancelled||point.moved<=3)return;
+  if(manualCamera()){rotate(dx*.00785,dy*.00785);return;}
+  if(mode!=='running')return;
+  if(!point.sculpting){
+   point.sculpting=true;dragging=true;
+   if(interactive()&&!gestureActive())prev=performance.now();
+   const weights=gesturePoint(point.x,point.y);
+   recordKick(weights,true);strike(weights,point.x,point.y,true);
+   pulse=Math.max(pulse,.85);pulsePos=weights.p;coach('sculpt');
+  }
+  excite(point.x,point.y,dx,dy);
+  wake();
  });
  canvas.addEventListener('pointerup',e=>{
   const point=pointers.get(e.pointerId);
-  if(point&&interactive()&&point.holdEligible&&!point.held&&!point.pinched&&point.moved<=3)excite(point.x,point.y,0,0,true);
-  else if(point&&!interactive()&&!manualCamera()&&!point.pinched&&point.moved<=7&&pointers.size===1)perturb(point.x,point.y,performance.now()-point.downAt>450?1.6:1);
-  dragging=false;
-  pointers.delete(e.pointerId);
-  if(interactive())wake();
+  if(point&&!point.cancelled&&!point.pinched&&!point.sculpting&&point.moved<=3&&pointers.size===1){
+   if(interactive())excite(point.x,point.y,0,0,true);
+   else perturb(point.x,point.y);
+  }
+  dragging=false;pointers.delete(e.pointerId);wake();
  });
  for(const event of ['pointercancel','lostpointercapture'])canvas.addEventListener(event,e=>{
-  dragging=false;
-  if(pointers.delete(e.pointerId)&&interactive())wake();
+  dragging=false;if(pointers.delete(e.pointerId))wake();
  });
  canvas.addEventListener('wheel',e=>{e.preventDefault();coach('zoom');zoom(+$('zoom').value*Math.exp(-e.deltaY*.005));},{passive:false});
  canvas.addEventListener('keydown',e=>{
   const key=e.key;
-  if((key===' '||key==='Enter')&&!interactive()){e.preventDefault();const b=canvas.getBoundingClientRect();perturb(b.left+b.width/2,b.top+b.height/2);return;}
+  if(key===' '||key==='Enter'){e.preventDefault();const b=canvas.getBoundingClientRect(),x=b.left+b.width/2,y=b.top+b.height/2;if(interactive())excite(x,y,0,0,true);else perturb(x,y);return;}
   if(['+','=','-'].includes(key)){e.preventDefault();zoom(+$('zoom').value*(key==='-'?1/1.15:1.15));}
   else if(manualCamera()&&['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(key)){
    e.preventDefault();rotate(key==='ArrowLeft'?-.0873:key==='ArrowRight'?.0873:0,key==='ArrowUp'?.0873:key==='ArrowDown'?-.0873:0);
@@ -764,26 +765,16 @@ function start(){if(!gl)throw Error('WebGL 2 unavailable on this device.');let p
  const icons={tap:'<circle cx="18" cy="18" r="3"/><circle cx="18" cy="18" r="9" opacity=".6"/><circle cx="18" cy="18" r="15" opacity=".3"/>',
   drag:'<path d="M5 18h26M10 13l-5 5 5 5M26 13l5 5-5 5"/>',hold:'<circle cx="18" cy="18" r="6"/><path d="M18 4v4M18 28v4M4 18h4M28 18h4M8 8l3 3M25 25l3 3M28 8l-3 3M8 28l3-3"/>',
   zoom:'<circle cx="15" cy="15" r="9"/><path d="M22 22l9 9M11 15h8M15 11v8"/>'};
- const steps=[
-  {need:'tap',icon:'tap',ring:true,text:touchy?'Touch the crystal':'Click the crystal'},
-  {need:'drag',icon:'drag',ring:false,text:'Drag to turn it'},
-  {need:'bigtap',icon:'hold',ring:true,text:(touchy?'Press and hold':'Click and hold')+' for a deeper change'},
-  {need:'zoom',icon:'zoom',ring:false,text:touchy?'Pinch to look closer':'Scroll to look closer'}];
- let step=-1,idleTimer=0,cheerTimer=0,coachDone=false;
- function showStep(i){clearTimeout(idleTimer);idleTimer=setTimeout(()=>{hideCoach();step=-1;},10000);step=i;const st=steps[i];coachIcon.innerHTML=icons[st.icon];coachText.textContent=st.text;coachEl.classList.toggle('noring',!st.ring);coachEl.classList.remove('gone');}
- function hideCoach(){coachEl.classList.add('gone');}
- function say(t){cheer.textContent=t;cheer.classList.add('show');clearTimeout(cheerTimer);cheerTimer=setTimeout(()=>cheer.classList.remove('show'),1400);}
- function startCoach(){coachDone=false;showStep(0);}
- function poke(){}
- function coach(kind){
-  poke();
-  if(step<0||coachEl.classList.contains('gone'))return;
-  const st=steps[step];
-  if(kind==='bigtap'&&st.need==='tap')kind='tap';
-  if(kind!==st.need)return;
-  if(coachDone||step===steps.length-1){hideCoach();coachDone=true;return;}
-  hideCoach();setTimeout(()=>showStep(step+1),1100);
+ let idleTimer=0;
+ function hideCoach(){clearTimeout(idleTimer);coachEl.classList.add('gone');}
+ function startCoach(){
+  coachIcon.innerHTML=icons.drag;
+  coachText.textContent=touchy?'Drag to reshape the crystal':'Click and drag to reshape the crystal';
+  coachEl.classList.add('noring');coachEl.classList.remove('gone');
+  idleTimer=setTimeout(hideCoach,10000);
  }
+ function poke(){}
+ function coach(kind){if(kind==='sculpt')hideCoach();}
  // ---------- Generative music: an ambient pad, bells that answer your touches ----------
  const music=(()=>{
   let ctx=null,master,filt,rev,pad=[],enabled=true,chordAt=0,chordIx=0,sparkAt=0;
