@@ -15,7 +15,7 @@ Live: https://richcande1-rca.github.io/resonant-crystal/
 Open `index.html` in a WebGL 2-capable browser. The sculpture begins evolving automatically.
 
 - Drag to turn the crystal. When you let go, the camera resumes its own drift from where you left it.
-- Tap to perturb it; hold a moment longer for a stronger push (Space perturbs the centre). Some perturbations fade; some tip part of the crystal into a new state that stays.
+- Tap to strike it: the surface dents and the whole form refolds toward where you touched. Hold a moment longer for a harder strike (Space strikes the centre). Some perturbations fade; some tip part of the crystal into a new state that stays.
 - Press ? for a short guide, H for the instrument panel: the eight growth sites, their states, and which taps flipped a site for good.
 - Pinch, use the zoom slider, or press + / − to change scale.
 - Choose Interactive in the controls to sculpt from stillness: tap, hold, drag and swipe.
@@ -37,6 +37,10 @@ Open `index.html` in a WebGL 2-capable browser. The sculpture begins evolving au
 - No external libraries, assets, servers or API keys required
 
 ## Version
+
+**v2.3 — Strike**
+
+A touch now strikes the structure: the touched surface dents and springs back, and the fractal's core form parameters get a jolt in the direction of the touch, so the whole crystal refolds and settles into a new shape. Holding strikes harder.
 
 **v2.2 — Adaptive detail**
 
