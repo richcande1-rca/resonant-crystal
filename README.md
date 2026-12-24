@@ -40,6 +40,10 @@ Open `index.html` in a WebGL 2-capable browser. The sculpture begins evolving au
 
 ## Version
 
+**v3.0 — Instrument**
+
+The crystal is no longer an object. The screen starts as empty space with a quiet pulse and three wandering lights. Each tap releases a little form from a latent crystal that keeps drifting unseen; a steady rhythm sustains and extends it, an irregular one scatters short-lived fragments, and silence lets everything dissolve back to nothing. Tapping with the pulse grows form faster; tapping against it splits it. The wandering lights join in with growth of their own when they fall into step, and when everything lines up the form blooms. Most v2 controls are gone; settings are resolution, detail and colour. Form exists only while repetition holds it.
+
 **v2.9 — Listening**
 
 The crystal keeps a pulse of its own. Tap with it and it locks in and grows; tap against it and the form fractures and refolds. Three small rhythms live in the branches, each with its own tempo, drifting in and out of step with the pulse; when they line up, the crystal blooms. No tempo stays fixed: every rhythm wanders a little. A strike sends a ripple out through the structure and back, answering warm where the crystal is dense and cool where it is hollow. Left alone for a while, the crystal rests: it slows, quiets and simplifies, then slowly returns on its own.
