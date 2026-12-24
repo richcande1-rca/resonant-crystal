@@ -40,6 +40,10 @@ Open `index.html` in a WebGL 2-capable browser. The sculpture begins evolving au
 
 ## Version
 
+**v2.9 — Listening**
+
+The crystal keeps a pulse of its own. Tap with it and it locks in and grows; tap against it and the form fractures and refolds. Three small rhythms live in the branches, each with its own tempo, drifting in and out of step with the pulse; when they line up, the crystal blooms. No tempo stays fixed: every rhythm wanders a little. A strike sends a ripple out through the structure and back, answering warm where the crystal is dense and cool where it is hollow. Left alone for a while, the crystal rests: it slows, quiets and simplifies, then slowly returns on its own.
+
 **v2.5 — Interplay**
 
 The crystal answers back: it echoes strikes from the opposite side, locks onto a steady tapping rhythm and keeps pulsing on the beat, and stiffens where it is touched often. Strikes send shockwaves through the nebula and stars and flare the light rays. The music drives the form: chord changes refold it, bells ripple the surface, and each tap leaves a glow tinted by its note.
